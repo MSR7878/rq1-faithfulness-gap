@@ -12,7 +12,8 @@ run_one() {
   if $P -m src.analysis.tier8_wombat $cmd > $D/logs/$tag.log 2>&1; then echo "ok $tag"; else echo "FAILED $tag"; fi
 }
 export -f run_one; export P D
-(CUDA_VISIBLE_DEVICES=1 xargs -P 3 -L 1 bash -c 'run_one "$0" "$1" "$2" "$3" "$4" "$5"' < $D/jobs_gpu.txt > $D/jobs_status_gpu.txt) &
+# GNNShap's CUDA extension: the same build environment as Tier 5 (runs/rq1_tier5/patches.md); nothing installed
+(export PATH=/opt/anaconda/pkgs/ninja-1.10.2-hff7bd54_1/bin:$PATH CC=gcc-9 CXX=g++-9 TORCH_CUDA_ARCH_LIST=7.0; CUDA_VISIBLE_DEVICES=1 xargs -P 3 -L 1 bash -c 'run_one "$0" "$1" "$2" "$3" "$4" "$5"' < $D/jobs_gpu.txt > $D/jobs_status_gpu.txt) &
 CUDA_VISIBLE_DEVICES="" xargs -P 22 -L 1 bash -c 'run_one "$0" "$1" "$2" "$3" "$4" "$5"' < $D/jobs_cpu.txt > $D/jobs_status_cpu.txt
 wait
 echo "finished $(date '+%F %T'); jobs $(cat $D/jobs_cpu.txt $D/jobs_gpu.txt | wc -l); failed $(cat $D/jobs_status_cpu.txt $D/jobs_status_gpu.txt | grep -c FAILED)" > $D/FINISHED
