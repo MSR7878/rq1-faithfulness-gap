@@ -1,0 +1,4 @@
+RQ1 Tier 7 complete (2026-12-08).
+Items T1, T2 done (160 forward-pass jobs, 0 failed; no explainer runs). Report: FINAL_REPORT.md.
+P-T1 FAILED (group rho R1 +0.105, R2 +0.313, R3 +0.184; none > 0.4). Part A identity check FAILED as worded (GPU float noise, not bitwise).
+T2: every (metric, rule) pair is off random somewhere on the reset models; mostly EiG, GNNShap, SX fixed, SAME.
