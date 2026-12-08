@@ -1,0 +1,21 @@
+RQ1 Tier 8 -- T1. Reproduction check: IG and GNNExplainer mean node AUROC on Patterns 4, 10, 12, both readouts, all of
+WOMBAT's positives, through WOMBAT's own tester code, against Table S7 (arXiv 2610.00713v1). Pass = all 12 cells within 0.01.
+
+  Pattern Method        Readout  ours   (n)     Table S7  |diff|  pass   CSV mean (n)   per-molecule AUROC = CSV   AP baseline = CSV
+  P4      IG            r1       0.982  ( 1137)  0.982     0.000   yes    0.982 ( 1137)   100.0% (value in one only: 0)   100.0%
+  P4      IG            r2       0.992  ( 1137)  0.992     0.000   yes    0.992 ( 1137)   100.0% (value in one only: 0)   100.0%
+  P4      GNNExplainer  r1       0.500  ( 1137)  0.500     0.000   yes    0.500 ( 1137)   100.0% (value in one only: 0)   100.0%
+  P4      GNNExplainer  r2       0.500  ( 1137)  0.500     0.000   yes    0.500 ( 1137)   100.0% (value in one only: 0)   100.0%
+  P10     IG            r1       0.870  ( 9989)  0.870     0.000   yes    0.870 ( 9989)   100.0% (value in one only: 0)   100.0%
+  P10     IG            r2       1.000  ( 9989)  1.000     0.000   yes    1.000 ( 9989)   100.0% (value in one only: 0)   100.0%
+  P10     GNNExplainer  r1       0.500  ( 9989)  0.500     0.000   yes    0.500 ( 9989)   100.0% (value in one only: 0)   100.0%
+  P10     GNNExplainer  r2       0.500  ( 9989)  0.500     0.000   yes    0.500 ( 9989)   100.0% (value in one only: 0)   100.0%
+  P12     IG            r1       0.980  ( 9999)  0.980     0.000   yes    0.980 ( 9999)   100.0% (value in one only: 0)   100.0%
+  P12     IG            r2       1.000  ( 9999)  1.000     0.000   yes    1.000 ( 9999)   100.0% (value in one only: 0)   100.0%
+  P12     GNNExplainer  r1       0.980  ( 9999)  0.980     0.000   yes    0.980 ( 9999)   100.0% (value in one only: 0)   100.0%
+  P12     GNNExplainer  r2       1.000  ( 9999)  1.000     0.000   yes    1.000 ( 9999)   100.0% (value in one only: 0)   100.0%
+
+T1 CHECK: PASSED (12 of 12 cells within 0.01).
+Per-molecule columns: share of molecules (value in both) whose AUROC equals WOMBAT's shipped value within 1e-6; share whose AP
+baseline (|GT| / atoms) equals the shipped one. GNNExplainer is random (seeded per molecule here, unseeded in WOMBAT), so its
+per-molecule values need not match.
