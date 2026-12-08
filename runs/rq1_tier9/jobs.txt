@@ -1,0 +1,124 @@
+tier9 t1 --unit mutagenicity_dmpnn_s0
+tier9 t1 --unit mutagenicity_dmpnn_s1
+tier9 t1 --unit mutagenicity_dmpnn_s2
+tier9 t1 --unit mutagenicity_dmpnn_s3
+tier9 t1 --unit mutagenicity_dmpnn_s4
+tier9 t1 --unit mutagenicity_dmpnn_s5
+tier9 t1 --unit mutagenicity_dmpnn_s6
+tier9 t1 --unit mutagenicity_dmpnn_s7
+tier9 t1 --unit mutagenicity_dmpnn_s8
+tier9 t1 --unit mutagenicity_dmpnn_s9
+tier9 t1 --unit mutagenicity_gin_s0
+tier9 t1 --unit mutagenicity_gin_s1
+tier9 t1 --unit mutagenicity_gin_s2
+tier9 t1 --unit mutagenicity_gin_s3
+tier9 t1 --unit mutagenicity_gin_s4
+tier9 t1 --unit mutagenicity_gine_s0
+tier9 t1 --unit mutagenicity_gine_s1
+tier9 t1 --unit mutagenicity_gine_s2
+tier9 t1 --unit mutagenicity_gine_s3
+tier9 t1 --unit mutagenicity_gine_s4
+tier9 t1 --unit mutagenicity_gcn_s0
+tier9 t1 --unit mutagenicity_gcn_s1
+tier9 t1 --unit mutagenicity_gcn_s2
+tier9 t1 --unit mutagenicity_gcn_s3
+tier9 t1 --unit mutagenicity_gcn_s4
+tier9 t1 --unit bxaic_indole_s0
+tier9 t1 --unit bxaic_indole_s1
+tier9 t1 --unit bxaic_indole_s2
+tier9 t1 --unit bxaic_indole_s3
+tier9 t1 --unit bxaic_indole_s4
+tier9 t1 --unit bxaic_indole_s5
+tier9 t1 --unit bxaic_indole_s6
+tier9 t1 --unit bxaic_indole_s7
+tier9 t1 --unit bxaic_indole_s8
+tier9 t1 --unit bxaic_indole_s9
+tier9 t1 --unit bxaic_PAINS_s0
+tier9 t1 --unit bxaic_PAINS_s1
+tier9 t1 --unit bxaic_PAINS_s2
+tier9 t1 --unit bxaic_PAINS_s3
+tier9 t1 --unit bxaic_PAINS_s4
+tier9 t1 --unit bxaic_PAINS_s5
+tier9 t1 --unit bxaic_PAINS_s6
+tier9 t1 --unit bxaic_PAINS_s7
+tier9 t1 --unit bxaic_PAINS_s8
+tier9 t1 --unit bxaic_PAINS_s9
+tier9 t2 --dataset mutag_graphxai
+tier9 t2 --dataset mutagenicity_graphxai
+tier9 t2 --dataset bxaic_B
+tier9 t2 --dataset bxaic_P
+tier9 t2 --dataset bxaic_X
+tier9 t2 --dataset bxaic_indole
+tier9 t2 --dataset bxaic_PAINS
+tier9 t2 --dataset bxaic_rings-count
+tier9 t2 --dataset bxaic_rings-max
+tier9_wombat prev --pattern 1
+tier9_wombat prev --pattern 2
+tier9_wombat prev --pattern 3
+tier9_wombat prev --pattern 4
+tier9_wombat prev --pattern 5
+tier9_wombat prev --pattern 6
+tier9_wombat prev --pattern 7
+tier9_wombat prev --pattern 8
+tier9_wombat prev --pattern 9
+tier9_wombat prev --pattern 10
+tier9_wombat prev --pattern 11
+tier9_wombat prev --pattern 12
+tier9_wombat prev --pattern 13
+tier9_wombat prev --pattern 14
+tier9_wombat peel --pattern 1 --readout r1 --method occ
+tier9_wombat peel --pattern 1 --readout r1 --method eig
+tier9_wombat peel --pattern 1 --readout r2 --method occ
+tier9_wombat peel --pattern 1 --readout r2 --method eig
+tier9_wombat peel --pattern 2 --readout r1 --method occ
+tier9_wombat peel --pattern 2 --readout r1 --method eig
+tier9_wombat peel --pattern 2 --readout r2 --method occ
+tier9_wombat peel --pattern 2 --readout r2 --method eig
+tier9_wombat peel --pattern 3 --readout r1 --method occ
+tier9_wombat peel --pattern 3 --readout r1 --method eig
+tier9_wombat peel --pattern 3 --readout r2 --method occ
+tier9_wombat peel --pattern 3 --readout r2 --method eig
+tier9_wombat peel --pattern 4 --readout r1 --method occ
+tier9_wombat peel --pattern 4 --readout r1 --method eig
+tier9_wombat peel --pattern 4 --readout r2 --method occ
+tier9_wombat peel --pattern 4 --readout r2 --method eig
+tier9_wombat peel --pattern 5 --readout r1 --method occ
+tier9_wombat peel --pattern 5 --readout r1 --method eig
+tier9_wombat peel --pattern 5 --readout r2 --method occ
+tier9_wombat peel --pattern 5 --readout r2 --method eig
+tier9_wombat peel --pattern 6 --readout r1 --method occ
+tier9_wombat peel --pattern 6 --readout r1 --method eig
+tier9_wombat peel --pattern 6 --readout r2 --method occ
+tier9_wombat peel --pattern 6 --readout r2 --method eig
+tier9_wombat peel --pattern 7 --readout r1 --method occ
+tier9_wombat peel --pattern 7 --readout r1 --method eig
+tier9_wombat peel --pattern 7 --readout r2 --method occ
+tier9_wombat peel --pattern 7 --readout r2 --method eig
+tier9_wombat peel --pattern 8 --readout r1 --method occ
+tier9_wombat peel --pattern 8 --readout r1 --method eig
+tier9_wombat peel --pattern 8 --readout r2 --method occ
+tier9_wombat peel --pattern 8 --readout r2 --method eig
+tier9_wombat peel --pattern 9 --readout r1 --method occ
+tier9_wombat peel --pattern 9 --readout r1 --method eig
+tier9_wombat peel --pattern 9 --readout r2 --method occ
+tier9_wombat peel --pattern 9 --readout r2 --method eig
+tier9_wombat peel --pattern 10 --readout r1 --method occ
+tier9_wombat peel --pattern 10 --readout r1 --method eig
+tier9_wombat peel --pattern 10 --readout r2 --method occ
+tier9_wombat peel --pattern 10 --readout r2 --method eig
+tier9_wombat peel --pattern 11 --readout r1 --method occ
+tier9_wombat peel --pattern 11 --readout r1 --method eig
+tier9_wombat peel --pattern 11 --readout r2 --method occ
+tier9_wombat peel --pattern 11 --readout r2 --method eig
+tier9_wombat peel --pattern 12 --readout r1 --method occ
+tier9_wombat peel --pattern 12 --readout r1 --method eig
+tier9_wombat peel --pattern 12 --readout r2 --method occ
+tier9_wombat peel --pattern 12 --readout r2 --method eig
+tier9_wombat peel --pattern 13 --readout r1 --method occ
+tier9_wombat peel --pattern 13 --readout r1 --method eig
+tier9_wombat peel --pattern 13 --readout r2 --method occ
+tier9_wombat peel --pattern 13 --readout r2 --method eig
+tier9_wombat peel --pattern 14 --readout r1 --method occ
+tier9_wombat peel --pattern 14 --readout r1 --method eig
+tier9_wombat peel --pattern 14 --readout r2 --method occ
+tier9_wombat peel --pattern 14 --readout r2 --method eig
