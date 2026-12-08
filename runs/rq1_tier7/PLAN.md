@@ -124,3 +124,13 @@ on the same molecules as the method.
 ## Output
 
 runs/rq1_tier7/T1/, T2/, T1.txt, T2.txt (+ .json), FINAL_REPORT.md, DONE.
+
+## Addendum, 2026-12-08 (after the Part A check only; no tau, gap, rho or Fid number computed or looked at)
+
+- **Part A identity check: FAILED as worded (not bitwise identical).** Recomputing bxaic_indole_s0 and mutag_graphxai_s0 gives the
+  same molecules, counts and checkpoints. The float values differ by at most 6e-6 (largest relative difference about 1.2e-5), and
+  the unit's gap agrees to 8 decimals.
+- Cause: the same code run twice on the same GPU also differs bitwise (mutag_graphxai_s0: up to 3.8e-6), so the batched GPU
+  forward pass is not bitwise deterministic. A bitwise check could not pass.
+- Decision: the check is reported as failed and the run continues. The 45 missing units are computed with this code, and the 40
+  stored units are used as stored. The check now records the largest relative difference instead of stopping the run.

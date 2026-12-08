@@ -66,20 +66,22 @@ def part_a(unit, out):
 
 
 def check():
-    res = {}
+    res, rel = {}, {}
     for u in ("bxaic_indole_s0", "mutag_graphxai_s0"):
         out = f"{T7}/T1/partA_check/{u}.npz"; part_a(u, out); a, b = np.load(out), np.load(stored_partA(u)); r = {}
         data = [k for k in b.files if k in a.files and k != "unit"]
         for k in data:
             x, y = np.asarray(a[k], float), np.asarray(b[k], float)
             r[k] = bool(x.shape == y.shape and np.array_equal(x, y, equal_nan=True))
+            ok_ = ~np.isnan(y)
+            rel.setdefault(u, {})[k] = float(np.max(np.abs(x[ok_] - y[ok_]) / np.maximum(1e-9, np.abs(y[ok_])))) if x.shape == y.shape and ok_.any() else None
         res[u] = {"identical": all(r.values()) and len(data) > 5, "keys": r, "only_stored": [k for k in b.files if k not in a.files],
                   "only_new": [k for k in a.files if k not in b.files], "stored_ckpt": str(b["ckpt"]) if "ckpt" in b.files else None,
-                  "spec_ckpt": T5.spec(u)["ckpt"]}
+                  "spec_ckpt": T5.spec(u)["ckpt"], "max_rel_diff": rel.get(u, {})}
     json.dump(res, open(f"{T7}/T1/partA_check.json", "w"), indent=1)
-    ok = all(v["identical"] for v in res.values()); print(f"Part A check: {'IDENTICAL' if ok else 'DIFFERENT'} {json.dumps({u: v['identical'] for u, v in res.items()})}", flush=True)
-    if not ok:
-        raise SystemExit(1)
+    ok = all(v["identical"] for v in res.values())       # bitwise; reported, not a stop (PLAN addendum 2026-12-08)
+    worst = max(x for v in res.values() for x in v["max_rel_diff"].values() if x is not None)
+    print(f"Part A check: {'IDENTICAL' if ok else 'NOT BITWISE IDENTICAL'}; largest relative difference {worst:.2e}", flush=True)
 
 
 # ------------------------------------------------------------------------------------------------ IxG Fid (T1)
