@@ -90,6 +90,7 @@ How to read this:
 - **Why exactly 0.500.**
   - Both readouts act as an OR over copies. Hiding one atom, or one bond, of one copy leaves the other copy, so the output does not change.
   - So every atom gets the score 0, all scores tie, and the AUROC is 0.5. The T2 averages near 0.95 for occlusion and EiG are a mix of 1.0 on single-copy molecules and 0.5 on multi-copy ones.
+- **AP shows the same thing.** On S2d, occlusion and EiG AP equals the AP baseline exactly in every pattern, which is what all-tied scores give. AP by stratum is in `T3.txt`.
 - **Overlapping copies (S2o)** fall in between, at 0.52–0.94. There, hiding a shared atom removes several copies at once.
 - **The readout also matters for gradients.** Under r1 (max over atoms), the gradient reaches only one copy, so IG and Saliency drop to about 0.72 on S2d. Under r2 they do not drop.
 - **GNNShap** gives credit to coalitions of bonds, so it sees redundant copies. It stays near 1 in every stratum. Its S2m values (mixed overlap) are lower in some patterns (0.84–0.95 under r2).
@@ -103,6 +104,10 @@ How to read this:
   - On 2+ group molecules, SX fixed is at random or below (−0.07 to +0.04).
   - IG is mixed. On D-MPNN it is *higher* with 2+ groups (−0.08 [−0.12, −0.04]); on GINE and GCN it is lower (+0.15); on GIN the difference is not significant.
   - Splitting by the number of GraphXAI motifs gives the same picture.
+  - **The split is still not clean.**
+    - The top-25% budget is fixed. A method that spreads it across both groups scores a lower best-single-motif match, even though that is the right answer on a two-group molecule.
+    - Molecules with 2+ groups also differ in size, and therefore in the budget.
+    - So the lower GEA on 2+ groups does not by itself show that the methods miss a copy.
 - **B-XAIC indole and PAINS D-MPNN.** The GEA compares against the merged mask, so finding one of two copies is penalised. Only about 4% of molecules have 2+ groups.
   - All methods except GNNExplainer are lower on 2+ groups. Indole: +0.21 to +0.51. PAINS: +0.09 to +0.30 (IG +0.03, n.s.).
   - SX fixed falls to random on 2+ groups.
@@ -124,8 +129,11 @@ R = mean change from hiding one group / mean change from hiding all groups.
 - **The margin adds up only partly.**
   - On Mutagenicity and PAINS, one of two groups carries about 0.33–0.40 of the effect of both. That is below the 0.5 an additive count would give.
   - The indole model acts like "any copy" (0.11), the same OR as the WOMBAT whiteboxes.
-- **For the predicted class, every model acts like "any copy".** Hiding one group almost never flips the class (0–6%), while hiding all groups flips it in 63–92% of molecules.
-  - So a single-copy perturbation will under-credit each copy on these models too. This is the WOMBAT effect, in a milder form.
+- **The predicted class rarely flips when one group is hidden** (0–6%), but flips in 63–92% of molecules when all groups are hidden. This follows from R being below 0.5 and from the size of the margins; it is not separate evidence.
+- **What this does not show:**
+  - On the WOMBAT whiteboxes, hiding one copy changes the output by exactly 0. On our Mutagenicity and PAINS models it changes the margin by a third or more of the full effect, so a margin-based perturbation would still give each copy credit. Only the indole model looks close to an OR.
+  - Whether perturbation methods under-credit copies on our models was not tested.
+  - There is no size-matched null: hiding all groups hides more atoms than hiding one.
 
 ## 5. Deviations and limits
 
