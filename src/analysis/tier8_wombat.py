@@ -266,14 +266,15 @@ def run(item, p, readout, method, shard=0, nshard=1):
     model = set_readout(model_of(p), readout)
     meth = make_method(method, model, p, readout)
     tester = PositiveExplainabilityMethodTester(model, [smiles[r] for r in rows], post_smarts(p))
-    A = {k: [] for k in ("row", "auroc", "ap", "apb", "auroc_signed", "n_atoms", "eig_chosen")}
+    A = {k: [] for k in ("row", "auroc", "ap", "apb", "auroc_signed", "n_atoms", "eig_chosen", "parse_fail")}
     scores, signed = [], []
     for r in rows:
-        mol = Chem.MolFromSmiles(smiles[r])
+        mol = Chem.MolFromSmiles(smiles[r])           # None if RDKit 2024.03 cannot parse it (PLAN addendum): no value
         try:
-            mol = Chem.RemoveAllHs(mol)
+            mol = None if mol is None else Chem.RemoveAllHs(mol)
         except Chem.KekulizeException:
             mol = None
+        A["parse_fail"].append(float(Chem.MolFromSmiles(smiles[r]) is None))
         res = None
         if mol is not None:
             seed_all(zlib.crc32(f"{item}|{p}|{readout}|{r}".encode()))       # PLAN: crc32("<item>|<pattern>|<readout>|<row>")
@@ -347,7 +348,7 @@ def copies(p):
     for r, s in enumerate(smiles):
         mol = Chem.MolFromSmiles(s)
         try:
-            mol = Chem.RemoveAllHs(mol)
+            mol = None if mol is None else Chem.RemoveAllHs(mol)
         except Chem.KekulizeException:
             mol = None
         n, st, sb = (0, "NA", "NA") if mol is None else copy_info(mol, post_smarts(p))

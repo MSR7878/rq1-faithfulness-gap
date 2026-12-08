@@ -149,3 +149,11 @@ random-node null of the same molecules (`rn`). Stored, so T4 runs.
 
 runs/rq1_tier8/: T1/, T2/ (per pattern x readout x method npz), T3.txt, T4/, T1.txt ... T4.txt (+ .json), FINAL_REPORT.md, DONE.
 Code: src/analysis/tier8_wombat.py (T1-T3), src/analysis/tier8_T4.py, src/analysis/tier8_report.py, scripts/tier8_run.sh.
+
+## Addendum, 2026-12-08 17:50 (after the batched-forward check only; no AUROC, AP, GEA or copy count looked at)
+
+- **Batched-forward check: PASS** (largest |batched - unbatched| = 0 over all 14 x 2 x 50 molecules and their variants).
+- **Some WOMBAT SMILES do not parse in RDKit 2024.03** (MolFromSmiles returns None; first seen in Pattern 14). WOMBAT's tester
+  would crash on them. Decision: such a molecule gets no value, exactly like a molecule that fails to kekulize, and is left out of
+  the means. The number of such molecules per pattern is reported. This is part of the RDKit version gap that T1 tests.
+- Jobs that crashed on such a molecule are re-run with the fixed code (commit after this addendum); no other change.
