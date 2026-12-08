@@ -1,0 +1,30 @@
+RQ1 Tier 9, T2: share of molecules with 2+ separate GT groups (connected components of the GT atom mask)
+Denominator: molecules with a non-empty GT mask, whole dataset (WOMBAT: all rows of the shipped positive CSVs).
+
+dataset                    molecules  with GT  2+ groups   share   second column
+mutag_graphxai                   188      188         74   0.394   
+mutagenicity_graphxai           1768      640        265   0.414   2+ GraphXAI motifs: 267 (0.417)
+bxaic_B                        50000     1116         31   0.028   
+bxaic_P                        50000     6612       1382   0.209   
+bxaic_X                        50000    27934      11818   0.423   
+bxaic_indole                   50000    18403       1050   0.057   
+bxaic_PAINS                    50000    16446        627   0.038   
+bxaic_rings-count              50000    49330      36261   0.735   
+bxaic_rings-max                50000     2841         70   0.025   
+
+WOMBAT positives; second column = Tier 8 copy strata S2d + S2m (2+ copies, at least one pair sharing no atom)
+pattern                         rows w/ value  2+ groups   share   S2d+S2m (share)   S2d only
+WOMBAT pattern 1                7674     7674         84   0.011       85 (0.011)       84
+WOMBAT pattern 2                 248      248          1   0.004        2 (0.008)        2
+WOMBAT pattern 3                  24       24          0   0.000        0 (0.000)        0
+WOMBAT pattern 4                1146     1146         42   0.037       46 (0.040)       20
+WOMBAT pattern 5                  34       34          0   0.000        0 (0.000)        0
+WOMBAT pattern 6               10000    10000       1006   0.101     1297 (0.130)      569
+WOMBAT pattern 7               10000    10000        400   0.040      423 (0.042)      391
+WOMBAT pattern 8               10000    10000        753   0.075      811 (0.081)      747
+WOMBAT pattern 9               10000    10000        473   0.047      484 (0.048)      463
+WOMBAT pattern 10              10000    10000       2107   0.211     2931 (0.293)     1757
+WOMBAT pattern 11              10000    10000       1580   0.158     1756 (0.176)     1565
+WOMBAT pattern 12              10000    10000        698   0.070      724 (0.072)      719
+WOMBAT pattern 13              10000    10000        512   0.051      514 (0.051)      513
+WOMBAT pattern 14              10000     9999        641   0.064      669 (0.067)      655
