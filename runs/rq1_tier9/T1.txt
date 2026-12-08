@@ -1,0 +1,95 @@
+RQ1 Tier 9, T1: real-data redundancy test on the stored Tier 5 N1 explanations (runs/rq1_tier9/PLAN.md)
+Per-molecule AUROC of the stored atom scores; GT groups = connected components of node_gt_mask.
+Merged = all GT atoms vs non-GT atoms; min-copy = min over groups of (one group vs non-GT atoms).
+Means are over molecules pooled across seeds. CIs: hierarchical bootstrap (seeds, then molecules within seed and stratum),
+2000 reps, seed 2026, 95% percentile.
+
+== indole D-MPNN: 10 seeds, 3600 molecules, 142 with 2+ groups, 0 without an AUROC (left out)
+   atom-count bins (from the 2+ molecules): <= 31.0 | <= 40.0 | larger; 2+ molecules per bin 53/42/47
+   1-group molecules per bin: 2003/998/457
+   method         merged 1 merged 2+ min-copy 2+   binned 1 - 2+ (merged)
+   EiG               0.994     0.936       0.933   +0.059 [+0.033, +0.089]
+   GNNShap           0.975     0.962       0.949   +0.014 [+0.006, +0.024]
+   IG                0.907     0.874       0.864   +0.039 [+0.014, +0.065]
+   SX fixed          0.850     0.486       0.427   +0.384 [+0.343, +0.423]
+   GNNExplainer      0.565     0.541       0.507   +0.021 [-0.014, +0.058]
+   DiD [EiG - GNNShap](1) - [EiG - GNNShap](2+), merged AUROC: +0.045 [+0.021, +0.074]
+   DiD on min-copy AUROC:                                  +0.034 [+0.010, +0.063]
+   2+ molecules, EiG - GNNShap min-copy AUROC (pooled mean): -0.016 [-0.049, +0.013]
+
+== PAINS D-MPNN: 10 seeds, 3600 molecules, 150 with 2+ groups, 5 without an AUROC (left out)
+   atom-count bins (from the 2+ molecules): <= 35.7 | <= 46.3 | larger; 2+ molecules per bin 50/50/50
+   1-group molecules per bin: 2792/492/161
+   method         merged 1 merged 2+ min-copy 2+   binned 1 - 2+ (merged)
+   EiG               0.906     0.772       0.766   +0.116 [+0.054, +0.175]
+   GNNShap           0.839     0.830       0.811   +0.004 [-0.039, +0.052]
+   IG                0.744     0.717       0.704   +0.042 [+0.004, +0.081]
+   SX fixed          0.743     0.500       0.416   +0.261 [+0.220, +0.309]
+   GNNExplainer      0.602     0.642       0.597   -0.034 [-0.093, +0.022]
+   DiD [EiG - GNNShap](1) - [EiG - GNNShap](2+), merged AUROC: +0.112 [+0.063, +0.159]
+   DiD on min-copy AUROC:                                  +0.098 [+0.049, +0.142]
+   2+ molecules, EiG - GNNShap min-copy AUROC (pooled mean): -0.045 [-0.088, -0.004]
+
+== Mutagenicity D-MPNN: 10 seeds, 1264 molecules, 532 with 2+ groups, 0 without an AUROC (left out)
+   atom-count bins (from the 2+ molecules): <= 17.0 | <= 28.0 | larger; 2+ molecules per bin 188/186/158
+   1-group molecules per bin: 208/277/247
+   method         merged 1 merged 2+ min-copy 2+   binned 1 - 2+ (merged)
+   EiG               0.951     0.749       0.699   +0.202 [+0.148, +0.243]
+   GNNShap           0.949     0.823       0.771   +0.127 [+0.073, +0.170]
+   IG                0.966     0.921       0.884   +0.044 [+0.019, +0.075]
+   SX fixed          0.760     0.528       0.424   +0.244 [+0.210, +0.279]
+   GNNExplainer      0.874     0.758       0.593   +0.118 [+0.067, +0.160]
+   DiD [EiG - GNNShap](1) - [EiG - GNNShap](2+), merged AUROC: +0.076 [+0.047, +0.105]
+   DiD on min-copy AUROC:                                  +0.073 [+0.036, +0.112]
+   2+ molecules, EiG - GNNShap min-copy AUROC (pooled mean): -0.072 [-0.110, -0.033]
+
+== Mutagenicity GIN: 5 seeds, 632 molecules, 268 with 2+ groups, 0 without an AUROC (left out)
+   atom-count bins (from the 2+ molecules): <= 17.0 | <= 27.0 | larger; 2+ molecules per bin 99/81/88
+   1-group molecules per bin: 100/124/140
+   method         merged 1 merged 2+ min-copy 2+   binned 1 - 2+ (merged)
+   EiG               0.955     0.728       0.679   +0.227 [+0.171, +0.283]
+   GNNShap           0.958     0.796       0.743   +0.163 [+0.121, +0.223]
+   IG                0.670     0.623       0.548   +0.036 [-0.056, +0.140]
+   SX fixed          0.714     0.477       0.407   +0.244 [+0.184, +0.296]
+   GNNExplainer      0.643     0.519       0.417   +0.116 [+0.052, +0.189]
+   DiD [EiG - GNNShap](1) - [EiG - GNNShap](2+), merged AUROC: +0.063 [-0.016, +0.135]
+   DiD on min-copy AUROC:                                  +0.060 [-0.037, +0.135]
+   2+ molecules, EiG - GNNShap min-copy AUROC (pooled mean): -0.064 [-0.135, +0.027]
+
+== Mutagenicity GINE: 5 seeds, 632 molecules, 268 with 2+ groups, 0 without an AUROC (left out)
+   atom-count bins (from the 2+ molecules): <= 17.0 | <= 27.0 | larger; 2+ molecules per bin 99/81/88
+   1-group molecules per bin: 100/124/140
+   method         merged 1 merged 2+ min-copy 2+   binned 1 - 2+ (merged)
+   EiG               0.934     0.726       0.671   +0.206 [+0.135, +0.285]
+   GNNShap           0.918     0.811       0.784   +0.107 [+0.032, +0.185]
+   IG                0.862     0.670       0.602   +0.187 [+0.145, +0.231]
+   SX fixed          0.705     0.495       0.400   +0.221 [+0.173, +0.270]
+   GNNExplainer      0.631     0.521       0.363   +0.113 [+0.023, +0.214]
+   DiD [EiG - GNNShap](1) - [EiG - GNNShap](2+), merged AUROC: +0.099 [+0.071, +0.129]
+   DiD on min-copy AUROC:                                  +0.127 [+0.094, +0.164]
+   2+ molecules, EiG - GNNShap min-copy AUROC (pooled mean): -0.113 [-0.170, -0.068]
+
+== Mutagenicity GCN: 5 seeds, 632 molecules, 268 with 2+ groups, 0 without an AUROC (left out)
+   atom-count bins (from the 2+ molecules): <= 17.0 | <= 27.0 | larger; 2+ molecules per bin 99/81/88
+   1-group molecules per bin: 100/124/140
+   method         merged 1 merged 2+ min-copy 2+   binned 1 - 2+ (merged)
+   EiG               0.948     0.773       0.737   +0.175 [+0.110, +0.241]
+   GNNShap           0.945     0.831       0.815   +0.114 [+0.076, +0.153]
+   IG                0.798     0.660       0.596   +0.126 [+0.072, +0.182]
+   SX fixed          0.653     0.437       0.382   +0.223 [+0.178, +0.280]
+   GNNExplainer      0.739     0.616       0.525   +0.119 [+0.073, +0.171]
+   DiD [EiG - GNNShap](1) - [EiG - GNNShap](2+), merged AUROC: +0.061 [+0.011, +0.112]
+   DiD on min-copy AUROC:                                  +0.081 [+0.033, +0.125]
+   2+ molecules, EiG - GNNShap min-copy AUROC (pooled mean): -0.078 [-0.122, -0.032]
+
+PREDICTIONS
+P-1  indole D-MPNN DiD > 0 with CI above 0: DiD = +0.045 [+0.021, +0.074] -> HELD
+P-2  Spearman rho(DiD, Tier 8 R all 2+) < 0 (6 points, descriptive):
+       indole D-MPNN          DiD +0.045   R 0.100   (R exactly 2: 0.111)
+       PAINS D-MPNN           DiD +0.112   R 0.383   (R exactly 2: 0.397)
+       Mutagenicity D-MPNN    DiD +0.076   R 0.289   (R exactly 2: 0.399)
+       Mutagenicity GIN       DiD +0.063   R 0.263   (R exactly 2: 0.356)
+       Mutagenicity GINE      DiD +0.099   R 0.260   (R exactly 2: 0.333)
+       Mutagenicity GCN       DiD +0.061   R 0.306   (R exactly 2: 0.393)
+     rho = +0.486 (exact permutation share with rho <= observed: 0.851); vs R exactly 2: rho = +0.486 -> FAILED
+P-3  indole 2+ molecules, EiG min-copy AUROC < GNNShap min-copy AUROC: EiG - GNNShap = -0.016 [-0.049, +0.013] -> HELD on the point estimate only
