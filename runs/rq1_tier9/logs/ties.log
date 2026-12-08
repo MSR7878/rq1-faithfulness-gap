@@ -1,0 +1,6 @@
+mutagenicity_dmpnn {'eig|1': '0/732', 'eig|2+': '83/532', 'gnnshap|1': '0/732', 'gnnshap|2+': '0/532'}
+mutagenicity_gin {'eig|1': '2/364', 'eig|2+': '63/268', 'gnnshap|1': '0/364', 'gnnshap|2+': '0/268'}
+mutagenicity_gine {'eig|1': '1/364', 'eig|2+': '30/268', 'gnnshap|1': '0/364', 'gnnshap|2+': '0/268'}
+mutagenicity_gcn {'eig|1': '2/364', 'eig|2+': '59/268', 'gnnshap|1': '0/364', 'gnnshap|2+': '8/268'}
+bxaic_indole {'eig|1': '0/3458', 'eig|2+': '9/142', 'gnnshap|1': '0/3458', 'gnnshap|2+': '0/142'}
+bxaic_PAINS {'eig|1': '19/3450', 'eig|2+': '34/150', 'gnnshap|1': '0/3450', 'gnnshap|2+': '0/150'}

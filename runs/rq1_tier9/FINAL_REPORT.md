@@ -25,7 +25,9 @@ Source files: `T1.txt` to `T3.txt` (+ `.json`) and `PLAN.md`.
 | 04a238f | T1 results |
 | e18bbef | T2 results |
 | 67dc32d | T3 results |
-| (this commit) | FINAL_REPORT.md and DONE |
+| c12c1b1 | FINAL_REPORT.md and DONE |
+| b930a8c6 | Exploratory tie check code; S1 AP column in the T3 report |
+| (this commit) | Tie check result, T3 report with S1 AP, report fixes after review |
 
 Before the run, a smoke test tried each command once, writing into a separate folder. That folder was deleted, and no reported number comes from it.
 
@@ -66,11 +68,25 @@ How to read this:
   - ρ = +0.49, the opposite sign to P-2. Using the "exactly 2" R gives the same ρ.
   - This is 6 points and descriptive, but the sign is clearly wrong, so P-2 failed.
 - **On indole, EiG does not collapse on 2+ group molecules.** Its merged AUROC is 0.936 and its min-copy AUROC 0.933.
-  - The indole model hides about 90% of the effect when one group is kept, but it is not an exact OR. So removing one bond still moves the output a little, and AUROC only needs the ranking, not the size.
-  - The exact all-zero ties seen on the WOMBAT whiteboxes do not happen here.
+  - In Tier 8, hiding one of two groups moved the indole margin by only 10% of what hiding both did, so the model is close to "any copy". But AUROC only needs the ranking, not the size of the score.
   - The EiG − GNNShap min-copy gap on indole is −0.016, with a CI that includes 0. So P-3 held only on the point estimate.
   - The same gap is clearly below 0 on PAINS and on Mutagenicity D-MPNN, GINE and GCN.
+- **Exact ties, as on WOMBAT, do happen on our models, but only on some molecules (exploratory check, `T1_ties.json`).**
+  - The table counts molecules whose stored EiG atom scores are all exactly equal. EiG's AUROC on these is 0.5.
+
+    | Group | EiG, 1 group | EiG, 2+ groups | GNNShap, 2+ groups |
+    |---|---|---|---|
+    | indole D-MPNN | 0 / 3,458 | 9 / 142 (6%) | 0 |
+    | PAINS D-MPNN | 19 / 3,450 (0.6%) | 34 / 150 (23%) | 0 |
+    | Mutagenicity D-MPNN | 0 / 732 | 83 / 532 (16%) | 0 |
+    | Mutagenicity GIN | 2 / 364 | 63 / 268 (24%) | 0 |
+    | Mutagenicity GINE | 1 / 364 | 30 / 268 (11%) | 0 |
+    | Mutagenicity GCN | 2 / 364 | 59 / 268 (22%) | 8 / 268 |
+
+  - So no single bond removal changes EiG's payoff on these molecules. That is the same failure as on the WOMBAT whiteboxes.
+  - It is rarest on indole, which fits indole's small DiD. This check was not registered, and I do not test whether the tie share predicts DiD.
 - **Mutagenicity 2+ molecules are harder for every method.** GNNShap also drops by 0.11–0.16 (binned), as do IG and GNNExplainer on most architectures. The DiD is the extra drop EiG takes on top of that.
+  - Part of this comes from the metric. The Mutagenicity GT is a set of motifs, and GraphXAI counts finding any one as correct. Both T1 AUROCs instead penalise a method that finds only one group.
 - **SX fixed falls to random on 2+ group molecules in every group.** Merged AUROC is 0.44–0.53, with binned drops of 0.22–0.38. This is the largest drop of any method, as in Tier 8 T4.
 
 ## 3. T2: how common are 2+ separate GT groups?
@@ -130,11 +146,12 @@ The table gives the share of molecules with a non-empty GT mask whose mask has 2
 | 1 | 13% | 0.533 → 0.565 |
 | 11 | 30% | 0.578 → 0.652 |
 
-- Those molecules reach about 1.0. The rest stall and stay at 0.5.
+- The gain comes only from the molecules that reached 0. The rest stalled at round 1 and keep their one-round score.
 - In the other 9 testable patterns every molecule stalls.
+- **Correction to Tier 8's FINAL_REPORT:** it gives r1 S2d as 0.500 everywhere except Pattern 11 (0.578). Its own `T3.txt` also has Pattern 1 at 0.533. The Tier 8 verdicts used r2 and are unchanged. Tier 8's files are not edited.
 
 **Other strata.**
-- **One-copy molecules stay at 1.000 in every pattern.** Peeling hides the copy in round 1, the output reaches 0, and nothing else changes.
+- **One-copy molecules stay at 1.000 AUROC and 1.000 AP in every pattern.** Peeling hides the copy in round 1, the output reaches 0, and nothing else changes.
 - **Overlapping copies (S2o):** 0.52–0.96 across both readouts. This is descriptive only, with no verdict.
 
 **Why P-4 failed (0 of 11 in all 4 cells).**
@@ -147,5 +164,9 @@ The table gives the share of molecules with a non-empty GT mask whose mask has 2
 - **One PLAN statement is not exact.** It says B-XAIC P marks single atoms. In fact almost all P groups are single atoms (share 1.000 to 3 decimals), but not every one. B and X are exactly single-atom.
 - **T1's 2+ group samples are small on indole and PAINS**, about 14–15 per seed. The bins hold 42–53 of these molecules on indole and 50 each on PAINS.
 - **T1 uses stored explanations only.** EiG and GNNShap use the Tier 5 payoff (the trained model's predicted-class output), not the whitebox f.
-- **P-2 rests on 6 points.** The exact permutation share is 0.85, so even its sign is weak evidence. But it is the wrong sign.
+- **P-2 rests on 6 points, and they are not independent.**
+  - Mutagenicity GIN, GINE and GCN explain the same molecules (identical bins), so 4 of the 6 points come from one dataset.
+  - The exact permutation share is 0.85, so even the sign is weak evidence. But it is the wrong sign.
+- **The T3 report was re-run once to add the S1 AP column the PLAN promised.** The code change was committed first, and the verdicts did not change.
+- **The tie check in section 2 is exploratory.** It was added after the results, uses the stored scores only, and has no verdict.
 - **T3 tests only the registered peel rule.** No rule that picks something to hide when every score is 0 was tried. Any such rule would need information from outside the explainer.

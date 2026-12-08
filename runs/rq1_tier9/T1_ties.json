@@ -1,0 +1,134 @@
+{
+ "mutagenicity_dmpnn": {
+  "eig|1": {
+   "all_equal": 0,
+   "n": 732,
+   "share": 0.0
+  },
+  "eig|2+": {
+   "all_equal": 83,
+   "n": 532,
+   "share": 0.15601503759398497
+  },
+  "gnnshap|1": {
+   "all_equal": 0,
+   "n": 732,
+   "share": 0.0
+  },
+  "gnnshap|2+": {
+   "all_equal": 0,
+   "n": 532,
+   "share": 0.0
+  }
+ },
+ "mutagenicity_gin": {
+  "eig|1": {
+   "all_equal": 2,
+   "n": 364,
+   "share": 0.005494505494505495
+  },
+  "eig|2+": {
+   "all_equal": 63,
+   "n": 268,
+   "share": 0.23507462686567165
+  },
+  "gnnshap|1": {
+   "all_equal": 0,
+   "n": 364,
+   "share": 0.0
+  },
+  "gnnshap|2+": {
+   "all_equal": 0,
+   "n": 268,
+   "share": 0.0
+  }
+ },
+ "mutagenicity_gine": {
+  "eig|1": {
+   "all_equal": 1,
+   "n": 364,
+   "share": 0.0027472527472527475
+  },
+  "eig|2+": {
+   "all_equal": 30,
+   "n": 268,
+   "share": 0.11194029850746269
+  },
+  "gnnshap|1": {
+   "all_equal": 0,
+   "n": 364,
+   "share": 0.0
+  },
+  "gnnshap|2+": {
+   "all_equal": 0,
+   "n": 268,
+   "share": 0.0
+  }
+ },
+ "mutagenicity_gcn": {
+  "eig|1": {
+   "all_equal": 2,
+   "n": 364,
+   "share": 0.005494505494505495
+  },
+  "eig|2+": {
+   "all_equal": 59,
+   "n": 268,
+   "share": 0.22014925373134328
+  },
+  "gnnshap|1": {
+   "all_equal": 0,
+   "n": 364,
+   "share": 0.0
+  },
+  "gnnshap|2+": {
+   "all_equal": 8,
+   "n": 268,
+   "share": 0.029850746268656716
+  }
+ },
+ "bxaic_indole": {
+  "eig|1": {
+   "all_equal": 0,
+   "n": 3458,
+   "share": 0.0
+  },
+  "eig|2+": {
+   "all_equal": 9,
+   "n": 142,
+   "share": 0.06338028169014084
+  },
+  "gnnshap|1": {
+   "all_equal": 0,
+   "n": 3458,
+   "share": 0.0
+  },
+  "gnnshap|2+": {
+   "all_equal": 0,
+   "n": 142,
+   "share": 0.0
+  }
+ },
+ "bxaic_PAINS": {
+  "eig|1": {
+   "all_equal": 19,
+   "n": 3450,
+   "share": 0.0055072463768115944
+  },
+  "eig|2+": {
+   "all_equal": 34,
+   "n": 150,
+   "share": 0.22666666666666666
+  },
+  "gnnshap|1": {
+   "all_equal": 0,
+   "n": 3450,
+   "share": 0.0
+  },
+  "gnnshap|2+": {
+   "all_equal": 0,
+   "n": 150,
+   "share": 0.0
+  }
+ }
+}
