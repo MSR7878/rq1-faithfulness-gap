@@ -204,6 +204,19 @@ def T3():
                 s += f"{f3(sm['S1'][0])}/{f3(sm['S2d'][0])}/{f3(sm['S2o'][0])}/{f3(sm['S2m'][0])}({sm['S1'][1]},{sm['S2d'][1]})".rjust(30)
             P(f"  P{p:<7}" + s)
 
+    for r in ("r2", "r1"):
+        P(); P(f"Mean AP by stratum, readout {r}   (S1 / S2d / S2o / S2m); AP baseline = share of GT atoms, same strata")
+        P("  Pattern " + "".join(f"{NAME[m]:>26}" for m in W.METHODS_T2) + f"{'AP baseline':>26}")
+        for p in W.PATTERNS:
+            s = ""
+            for m in W.METHODS_T2 + ["_apb"]:
+                c = cells[(p, r, "occ" if m == "_apb" else m)]
+                if c is None:
+                    s += f"{'-':>26}"; continue
+                sm = strat_means(c["apb" if m == "_apb" else "ap"], c["row"], cp[p]["st"]); res["means"][f"P{p}|{r}|{m}|ap"] = sm
+                s += f"{f3(sm['S1'][0])}/{f3(sm['S2d'][0])}/{f3(sm['S2o'][0])}/{f3(sm['S2m'][0])}".rjust(26)
+            P(f"  P{p:<7}" + s)
+
     def ok_n(sm):
         return sm["S1"][1] >= MIN_N and sm["S2d"][1] >= MIN_N
     P(); P("PREDICTIONS (readout r2; a pattern with fewer than 5 molecules in S1 or S2d counts as not met)")
