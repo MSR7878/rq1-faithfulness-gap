@@ -191,7 +191,7 @@ def t3():
     for r in ("r1", "r2"):
         for m in ("occ", "eig"):
             P(); P(f"== {('occlusion' if m == 'occ' else 'EiG')}, readout {r}")
-            P(f"   {'pat':<4}{'n S1':>6}{'AUROC S1':>9}{'n S2d':>7}{'AUROC S2d':>10}{'Tier 8':>8}{'AP S2d':>8}{'APbase':>8}"
+            P(f"   {'pat':<4}{'n S1':>6}{'AUROC S1':>9}{'AP S1':>7}{'n S2d':>7}{'AUROC S2d':>10}{'Tier 8':>8}{'AP S2d':>8}{'APbase':>8}"
               f"{'reached0':>10}{'stalled':>9}{'cap':>6}{'rounds':>8}   S2o / S2m AUROC")
             hits = 0; det = []
             for p in range(1, 15):
@@ -211,7 +211,7 @@ def t3():
                 hit = testable and c["S2d"]["auroc"] >= 0.95; hits += hit
                 det.append(f"P{p}:{'hit' if hit else ('miss' if testable else ('n<5' if p in TESTABLE else 'untestable'))}")
                 a, d = c["S1"], c["S2d"]
-                P(f"   {p:<4}{a['n']:>6}{f3(a['auroc']):>9}{d['n']:>7}{f3(d['auroc']):>10}{f3(d['tier8']):>8}{f3(d['ap']):>8}{f3(d['apb']):>8}"
+                P(f"   {p:<4}{a['n']:>6}{f3(a['auroc']):>9}{f3(a['ap']):>7}{d['n']:>7}{f3(d['auroc']):>10}{f3(d['tier8']):>8}{f3(d['ap']):>8}{f3(d['apb']):>8}"
                   f"{f3(d['reached0']):>10}{f3(d['stalled']):>9}{f3(d['cap']):>6}{f3(d['rounds']):>8}   "
                   f"{f3(c['S2o']['auroc'])} ({c['S2o']['n']}) / {f3(c['S2m']['auroc'])} ({c['S2m']['n']})")
                 res[f"P{p}|{r}|{m}"] = c

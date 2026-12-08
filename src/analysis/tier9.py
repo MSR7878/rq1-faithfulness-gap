@@ -82,17 +82,38 @@ def t2(dkey):
     print(f"{dkey}: {n_all} molecules, {len(A['mol_idx'])} with a non-empty GT mask", flush=True)
 
 
+def ties():
+    """Exploratory check (FINAL_REPORT): share of molecules whose stored EiG / GNNShap atom scores are all equal (|max - min| <= 1e-12),
+    by stratum, for the 6 T1 groups                                                      -> runs/rq1_tier9/T1_ties.json"""
+    import json
+    out = {}
+    for g in T4m.GROUPS:
+        c = {f"{w}|{s}": [0, 0] for w in ("eig", "gnnshap") for s in ("1", "2+")}
+        for u in [x for x in T4m.units() if x.rsplit("_s", 1)[0] == g]:
+            z = np.load(f"{T9}/T1/{u}.npz"); new = N1.new_scores(u)
+            for mi, nc in zip(z["mol_idx"], z["n_comp"]):
+                st = "2+" if nc >= 2 else "1"
+                for w in ("eig", "gnnshap"):
+                    v = np.asarray(new[w][int(mi)], dtype=np.float64); c[f"{w}|{st}"][1] += 1
+                    c[f"{w}|{st}"][0] += int(np.ptp(v) <= 1e-12)
+        out[g] = {k: {"all_equal": a, "n": n, "share": a / n if n else None} for k, (a, n) in c.items()}
+        print(g, {k: f"{a}/{n}" for k, (a, n) in c.items()}, flush=True)
+    json.dump(out, open(f"{T9}/T1_ties.json", "w"), indent=1)
+
+
 def jobs():
     L = [f"t1 --unit {u}" for u in T4m.units()] + [f"t2 --dataset {d}" for d in T2_DATASETS]
     print("\n".join(L))
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("cmd", choices=["t1", "t2", "jobs"]); a.add_argument("--unit"); a.add_argument("--dataset")
+    a = argparse.ArgumentParser(); a.add_argument("cmd", choices=["t1", "t2", "ties", "jobs"]); a.add_argument("--unit"); a.add_argument("--dataset")
     a = a.parse_args()
     if a.cmd == "t1":
         t1(a.unit)
     elif a.cmd == "t2":
         t2(a.dataset)
+    elif a.cmd == "ties":
+        ties()
     else:
         jobs()
