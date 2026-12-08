@@ -1,0 +1,98 @@
+{
+ "bxaic_indole_s0": {
+  "identical": false,
+  "keys": {
+   "mol_idx": true,
+   "n_nodes": true,
+   "pred_class": true,
+   "m_full": false,
+   "n_masks": true,
+   "n_skipped": true,
+   "mask_size": true,
+   "delta_gt_R1": false,
+   "delta_gt_R2": false,
+   "null_node_R1": false,
+   "null_node_R2": false,
+   "null_conn_R1": false,
+   "null_conn_R2": false,
+   "suff_gt": false,
+   "suff_null_conn": false
+  },
+  "only_stored": [
+   "seed",
+   "ckpt",
+   "cache",
+   "dataset",
+   "arch",
+   "n_draws"
+  ],
+  "only_new": [],
+  "stored_ckpt": "runs/prio/ckpt_bxaic_indole_s0.pt",
+  "spec_ckpt": "runs/prio/ckpt_bxaic_indole_s0.pt",
+  "max_rel_diff": {
+   "mol_idx": 0.0,
+   "n_nodes": 0.0,
+   "pred_class": 0.0,
+   "m_full": 2.1003826170072665e-06,
+   "n_masks": 0.0,
+   "n_skipped": 0.0,
+   "mask_size": 0.0,
+   "delta_gt_R1": 2.8975711496181145e-07,
+   "delta_gt_R2": 3.520614370678446e-06,
+   "null_node_R1": 2.866477541255957e-07,
+   "null_node_R2": 5.087240358153349e-07,
+   "null_conn_R1": 1.1338364892654467e-06,
+   "null_conn_R2": 2.8071396790597203e-06,
+   "suff_gt": 1.878784929664868e-07,
+   "suff_null_conn": 3.500910645207329e-07
+  }
+ },
+ "mutag_graphxai_s0": {
+  "identical": false,
+  "keys": {
+   "mol_idx": true,
+   "n_nodes": true,
+   "pred_class": true,
+   "m_full": false,
+   "n_masks": true,
+   "n_skipped": true,
+   "mask_size": true,
+   "delta_gt_R1": false,
+   "delta_gt_R2": false,
+   "null_node_R1": false,
+   "null_node_R2": false,
+   "null_conn_R1": false,
+   "null_conn_R2": false,
+   "suff_gt": false,
+   "suff_null_conn": false
+  },
+  "only_stored": [
+   "seed",
+   "ckpt",
+   "cache",
+   "dataset",
+   "arch",
+   "n_draws"
+  ],
+  "only_new": [],
+  "stored_ckpt": "runs/prio/ckpt_mutag_graphxai_s0.pt",
+  "spec_ckpt": "runs/prio/ckpt_mutag_graphxai_s0.pt",
+  "max_rel_diff": {
+   "mol_idx": 0.0,
+   "n_nodes": 0.0,
+   "pred_class": 0.0,
+   "m_full": 2.16255796871795e-06,
+   "n_masks": 0.0,
+   "n_skipped": 0.0,
+   "mask_size": 0.0,
+   "delta_gt_R1": 1.2531563876513969e-05,
+   "delta_gt_R2": 4.4035404465190015e-06,
+   "null_node_R1": 1.3953598702873465e-06,
+   "null_node_R2": 3.0511060259344013e-05,
+   "null_conn_R1": 2.633963377373201e-06,
+   "null_conn_R2": 5.0689375506893756e-05,
+   "suff_gt": 6.504576945567749e-08,
+   "suff_null_conn": 1.1762917918829279e-07
+  }
+ }
+}
