@@ -1,0 +1,20 @@
+{
+ "unit": "bxaic_indole_s3",
+ "ckpt": "runs/rq1_tier2/R/ckpt/bxaic_indole_s3_full.pt",
+ "fill_json": "runs/prio/out_bxaic_indole_s3.json",
+ "methods": [
+  "eig",
+  "gnnexplainer",
+  "gnnshap",
+  "gstarx",
+  "ig",
+  "ixg",
+  "pgexplainer",
+  "sal",
+  "same",
+  "sx_fixed"
+ ],
+ "n_subset": 100,
+ "n_slice": 25,
+ "fill_equal_tier2R": true
+}

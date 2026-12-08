@@ -1,0 +1,14 @@
+{
+ "unit": "bxaic_PAINS_gcn_s4",
+ "ckpt": "runs/rq1_tier6/T3/ckpt/bxaic_PAINS_gcn_s4_full.pt",
+ "fill_json": "runs/rq1_tier4/M1/gp/bxaic_PAINS_gcn_s4_out.json",
+ "methods": [
+  "eig",
+  "gnnshap",
+  "ig",
+  "ixg",
+  "sal"
+ ],
+ "n_subset": 100,
+ "n_slice": 25
+}

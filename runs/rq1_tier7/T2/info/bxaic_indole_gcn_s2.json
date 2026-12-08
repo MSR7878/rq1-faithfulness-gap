@@ -1,0 +1,14 @@
+{
+ "unit": "bxaic_indole_gcn_s2",
+ "ckpt": "runs/rq1_tier6/T3/ckpt/bxaic_indole_gcn_s2_full.pt",
+ "fill_json": "runs/rq1_tier4/M1/gp/bxaic_indole_gcn_s2_out.json",
+ "methods": [
+  "eig",
+  "gnnshap",
+  "ig",
+  "ixg",
+  "sal"
+ ],
+ "n_subset": 100,
+ "n_slice": 25
+}

@@ -1,0 +1,20 @@
+{
+ "unit": "mutagenicity_dmpnn_s2",
+ "ckpt": "runs/rq1_tier2/R/ckpt/mutagenicity_dmpnn_s2_full.pt",
+ "fill_json": "runs/mutagenicity/out_s2.json",
+ "methods": [
+  "eig",
+  "gnnexplainer",
+  "gnnshap",
+  "gstarx",
+  "ig",
+  "ixg",
+  "pgexplainer",
+  "sal",
+  "same",
+  "sx_fixed"
+ ],
+ "n_subset": 100,
+ "n_slice": 25,
+ "fill_equal_tier2R": true
+}

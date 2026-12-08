@@ -1,0 +1,14 @@
+{
+ "unit": "mutagenicity_gcn_s1",
+ "ckpt": "runs/rq1_tier6/T3/ckpt/mutagenicity_gcn_s1_full.pt",
+ "fill_json": "runs/arch_gcn/mutagenicity_graphxai/out_s1.json",
+ "methods": [
+  "eig",
+  "gnnshap",
+  "ig",
+  "ixg",
+  "sal"
+ ],
+ "n_subset": 100,
+ "n_slice": 25
+}
