@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/home/manvendra.singh/.conda/envs/rq1/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/home/manvendra.singh/.conda/envs/rq1/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/home/manvendra.singh/rq1-faithfulness-gap/src/analysis/tier8_wombat.py", line 415, in <module>
+    copies(a.pattern)
+  File "/home/manvendra.singh/rq1-faithfulness-gap/src/analysis/tier8_wombat.py", line 350, in copies
+    mol = Chem.RemoveAllHs(mol)
+Boost.Python.ArgumentError: Python argument types in
+    rdkit.Chem.rdmolops.RemoveAllHs(NoneType)
+did not match C++ signature:
+    RemoveAllHs(RDKit::ROMol mol, bool sanitize=True)
