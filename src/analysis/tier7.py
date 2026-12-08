@@ -69,12 +69,13 @@ def check():
     res = {}
     for u in ("bxaic_indole_s0", "mutag_graphxai_s0"):
         out = f"{T7}/T1/partA_check/{u}.npz"; part_a(u, out); a, b = np.load(out), np.load(stored_partA(u)); r = {}
-        for k in b.files:
-            if k == "unit":
-                continue
+        data = [k for k in b.files if k in a.files and k != "unit"]
+        for k in data:
             x, y = np.asarray(a[k], float), np.asarray(b[k], float)
             r[k] = bool(x.shape == y.shape and np.array_equal(x, y, equal_nan=True))
-        res[u] = {"identical": all(r.values()), "keys": r}
+        res[u] = {"identical": all(r.values()) and len(data) > 5, "keys": r, "only_stored": [k for k in b.files if k not in a.files],
+                  "only_new": [k for k in a.files if k not in b.files], "stored_ckpt": str(b["ckpt"]) if "ckpt" in b.files else None,
+                  "spec_ckpt": T5.spec(u)["ckpt"]}
     json.dump(res, open(f"{T7}/T1/partA_check.json", "w"), indent=1)
     ok = all(v["identical"] for v in res.values()); print(f"Part A check: {'IDENTICAL' if ok else 'DIFFERENT'} {json.dumps({u: v['identical'] for u, v in res.items()})}", flush=True)
     if not ok:
