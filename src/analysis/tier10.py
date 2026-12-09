@@ -40,7 +40,7 @@ from . import tier2_common as C
 
 T10 = os.environ.get("T10_DIR", "runs/rq1_tier10")     # T10_DIR only for the smoke test
 SEEDS = list(range(5))
-N_A, N_B, MAX_ATOMS = 20, 150, 40
+N_A, N_B, N_C, MAX_ATOMS = 20, 150, 60, 40             # C-set: GNNShap's share of the B-set (PLAN addendum, cost)
 N_DRAWS = 20
 METHODS = ["gnnexplainer", "sx_fixed", "sal", "ig", "ixg", "eig", "gnnshap"]
 MNAME = {"gnnexplainer": "GNNExplainer", "sx_fixed": "SX fixed", "sal": "Saliency", "ig": "IG", "ixg": "IxG",
@@ -89,7 +89,7 @@ def sets(seed: int):
     r = np.random.default_rng([10000, zlib.crc32(f"t10|subset|s{seed}".encode())])
     order = [int(gt[i]) for i in r.permutation(len(gt))]
     A = {"seed": seed, "n_test": len(split), "n_eligible": len(gt), "order": order[:N_B],
-         "A": order[:N_A], "B": order[:N_B]}
+         "A": order[:N_A], "B": order[:N_B], "C": order[:N_C]}
     os.makedirs(f"{T10}/sets", exist_ok=True)
     json.dump(A, open(f"{T10}/sets/s{seed}.json", "w"))
     print(f"seed {seed}: test {len(split)}, eligible {len(gt)}, A-set {len(A['A'])}, B-set {len(A['B'])}", flush=True)
@@ -123,7 +123,7 @@ def mol_seed(unit, method, mi) -> int:
 
 
 def expl(unit: str, method: str, shard: str = "0/1"):
-    which = "B" if method in ("eig", "gnnshap") else "A"
+    which = {"eig": "B", "gnnshap": "C"}.get(method, "A")
     mols = mols_of(unit, which)
     i, n = (int(v) for v in shard.split("/"))
     mine = [m for j, m in enumerate(mols) if j % n == i]
@@ -281,22 +281,26 @@ def node_auroc(s, gt) -> float:
 
 
 def s4(unit: str):
-    mols = mols_of(unit, "B"); dkey = C.dataset_of(unit); dl, _ = C.load_data(dkey)
+    mols = mols_of(unit, "B"); cset = set(mols_of(unit, "C")); dkey = C.dataset_of(unit); dl, _ = C.load_data(dkey)
     E = shard_scores(f"{T10}/S3/expl/eig/{unit}"); G = shard_scores(f"{T10}/S3/expl/gnnshap/{unit}")
-    for w, s in (("eig", E), ("gnnshap", G)):
-        miss = [m for m in mols if m not in s]
-        if miss:
-            raise RuntimeError(f"{unit} {w}: {len(miss)} of {len(mols)} molecules without scores")
-    A = {k: [] for k in ("mol_idx", "n_nodes", "has_sc", "nat_hal", "eig_tied", "gnnshap_tied", "eig_auroc", "gnnshap_auroc")}
+    miss = [m for m in mols if m not in E]
+    if miss:
+        raise RuntimeError(f"{unit} eig: {len(miss)} of {len(mols)} molecules without scores")
+    miss = [m for m in cset if m not in G]
+    if miss:
+        raise RuntimeError(f"{unit} gnnshap: {len(miss)} of {len(cset)} C-set molecules without scores")
+    A = {k: [] for k in ("mol_idx", "n_nodes", "has_sc", "nat_hal", "in_c", "eig_tied", "gnnshap_tied",
+                         "eig_auroc", "gnnshap_auroc")}
     voc = C.atom_vocab(dkey); hal = {voc.index(s) for s in ("F", "Cl", "Br", "I") if s in voc}
     for mi in mols:
         d = dl[int(mi)]; gt = d.node_gt_mask.cpu().numpy().astype(bool); sc = d.sc_mask.cpu().numpy().astype(bool)
         lab = d.x.cpu().numpy().argmax(1)
         nat = bool(np.any([l in hal for l in lab[~sc]]))
         A["mol_idx"].append(int(mi)); A["n_nodes"].append(int(d.num_nodes)); A["has_sc"].append(int(sc.any()))
-        A["nat_hal"].append(int(nat))
-        A["eig_tied"].append(int(np.ptp(E[mi]) <= 1e-12)); A["gnnshap_tied"].append(int(np.ptp(G[mi]) <= 1e-12))
-        A["eig_auroc"].append(node_auroc(E[mi], gt)); A["gnnshap_auroc"].append(node_auroc(G[mi], gt))
+        A["nat_hal"].append(int(nat)); A["in_c"].append(int(mi in cset))
+        A["eig_tied"].append(int(np.ptp(E[mi]) <= 1e-12)); A["eig_auroc"].append(node_auroc(E[mi], gt))
+        A["gnnshap_tied"].append(int(np.ptp(G[mi]) <= 1e-12) if mi in cset else -1)
+        A["gnnshap_auroc"].append(node_auroc(G[mi], gt) if mi in cset else np.nan)
     C.save_npz(f"{T10}/S4/{unit}.npz", unit=unit, **{k: np.array(v) for k, v in A.items()})
     h = np.array(A["has_sc"]) == 1; t = np.array(A["eig_tied"])
     print(f"{unit}: S4 on {len(mols)} molecules; EiG all-tied share {t[h].mean() if h.any() else float('nan'):.3f} "

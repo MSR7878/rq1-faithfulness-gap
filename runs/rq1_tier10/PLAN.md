@@ -145,3 +145,19 @@ not possible there; p25, p50 and p75 carry it.
   `"t10|<unit>|<method>|<mol>"`, in a different order. Every other method uses the registered string.
 - Nothing else changes. No Tier 10 number had been computed when this addendum was written (only the planting counts of S1
   and the training accuracies, which no prediction refers to).
+
+## Addendum 2, 2026-12-09 (cost only; no Tier 10 result had been computed)
+
+**GNNShap runs on the first 60 B-set molecules (the "C-set"), not all 150.** Measured on the first unit: 12.45 s per molecule,
+eight times Tier 5's 1.57 s for the same explainer on B-XAIC indole D-MPNN. On the full B-set that is 25 x 150 x 12.45 s = 13 h
+of GPU-serial work for one of seven explainers.
+
+What this changes:
+- **S3 and P-1, P-2 are untouched**: the agreement diagnostic uses the A-set (20 molecules), where GNNShap still runs.
+- **P-4 is untouched**: it is the EiG all-tied share, and EiG still runs on the whole B-set (150).
+- **S4's two AUROC columns** (EiG and GNNShap against the indole mask) are computed on the C-set, so the two methods are still
+  compared on the same molecules. The tie-share columns stay on the B-set. Both n's are reported.
+- **S2 reliance is untouched** (forward passes only, whole B-set).
+
+No other change. The 12.45 s figure is a timing, not a result; no accuracy, reliance, GEA, Fid, agreement, tie share or AUROC
+had been computed when this addendum was written.

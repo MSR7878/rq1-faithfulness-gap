@@ -248,19 +248,27 @@ def S4():
     P("RQ1 Tier 10, S4: redundancy inside the variants (B-set, 150 molecules per unit)")
     P("All-tied share = molecules whose EiG atom scores are all equal (|max - min| <= 1e-12). AUROC = per-molecule node")
     P("AUROC against the indole mask. Split by whether the molecule carries a PLANTED halogen.")
+    P("The tie share uses the whole B-set; the two AUROC columns use the C-set (the first 60 B-set molecules), where")
+    P("GNNShap was run (PLAN addendum: 12.45 s per molecule).")
     Z = {u: dict(np.load(f"{T10}/S4/{u}.npz")) for u in units()}
     P()
     P(f"{'variant':<9}{'n halogen':>11}{'n none':>8}" + f"{'EiG tied: halogen':>19}{'none':>8}"
       + f"{'EiG AUROC: halogen':>20}{'none':>8}" + f"{'GNNShap AUROC: hal':>20}{'none':>8}{'nat.hal (hal/none)':>20}")
     for q in FRACTIONS:
         us = units_of(q)
-        def pool(key, sel):
-            return np.concatenate([Z[u][key][(Z[u]["has_sc"] == 1) if sel else (Z[u]["has_sc"] == 0)] for u in us])
+        def pool(key, sel, cset=False):
+            out = []
+            for u in us:
+                m = (Z[u]["has_sc"] == 1) if sel else (Z[u]["has_sc"] == 0)
+                if cset:
+                    m = m & (Z[u]["in_c"] == 1)
+                out.append(Z[u][key][m])
+            return np.concatenate(out)
         nh = int(np.mean([int((Z[u]["has_sc"] == 1).sum()) for u in us])); nn = int(np.mean([int((Z[u]["has_sc"] == 0).sum()) for u in us]))
         cells = []
         for key in ("eig_tied", "eig_auroc", "gnnshap_auroc"):
             for sel in (True, False):
-                v = pool(key, sel); cells.append(float(np.nanmean(v)) if len(v) else np.nan)
+                v = pool(key, sel, cset=key.endswith("auroc")); cells.append(float(np.nanmean(v)) if len(v) else np.nan)
         natv = [float(np.nanmean(pool("nat_hal", sel))) if len(pool("nat_hal", sel)) else np.nan for sel in (True, False)]
         res[f"p{q}"] = {"n_halogen": nh, "n_none": nn, "eig_tied": cells[0:2], "eig_auroc": cells[2:4],
                         "gnnshap_auroc": cells[4:6], "natural_halogen": natv}

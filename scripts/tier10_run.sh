@@ -6,7 +6,7 @@ set -u
 cd ~/rq1-faithfulness-gap
 P=$HOME/.conda/envs/rq1/bin/python
 D=runs/rq1_tier10
-GPU_W=${GPU_W:-6}; CPU_W=${CPU_W:-10}; TRAIN_W=${TRAIN_W:-3}
+GPU_W=${GPU_W:-8}; CPU_W=${CPU_W:-10}; TRAIN_W=${TRAIN_W:-3}
 WHAT=${1:-all}
 mkdir -p $D/logs $D/S1
 TRAIN_ARGS="--depth 3 --epochs 25 --batch-size 512 --hidden 256"
