@@ -137,3 +137,11 @@ not possible there; p25, p50 and p75 carry it.
 - `data/bxaic/t10/variant_p*.pt` (not in git; rebuildable) and `T1/variants.json` (the planting counts).
 - `S1/` checkpoints and per-unit metrics, `S2/` reliance npz, `S3/{expl,gea,fid}/` per unit and method, `S4/` npz.
 - `S1.txt` … `S4.txt` (+ `.json`), `FINAL_REPORT.md`, `DONE`.
+
+## Addendum, 2026-12-09 (before any Tier 10 number)
+
+- **SubgraphX's per-molecule seed string.** `tier2_explain.run_sx`, which this tier calls unchanged, composes the seed string
+  as `"<tag>|<unit>|<mol>"`. With `tag = "t10|sx"` the string is `"t10|sx|<unit>|<mol>"`: the same fields as the registered
+  `"t10|<unit>|<method>|<mol>"`, in a different order. Every other method uses the registered string.
+- Nothing else changes. No Tier 10 number had been computed when this addendum was written (only the planting counts of S1
+  and the training accuracies, which no prediction refers to).

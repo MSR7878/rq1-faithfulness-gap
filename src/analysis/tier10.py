@@ -138,7 +138,9 @@ def expl(unit: str, method: str, shard: str = "0/1"):
     if method == "sx":
         from .tier2_explain import run_sx
         d = f"{T10}/S3/expl/sx/{unit}"; os.makedirs(d, exist_ok=True)
-        run_sx(unit, ckpt_of(unit), mols, d, shard, 20, 30, "score", f"t10sx|{unit}", dev()); return
+        # run_sx composes the per-molecule seed string as "<tag>|<unit>|<mol>", so this gives "t10|sx|<unit>|<mol>"
+        # (the PLAN's fields in a different order; see the addendum).
+        run_sx(unit, ckpt_of(unit), mols, d, shard, 20, 30, "score", "t10|sx", dev()); return
 
     d = f"{T10}/S3/expl/{method}/{unit}"; os.makedirs(d, exist_ok=True)
     f = f"{d}/shard_{i}_of_{n}.pt"
