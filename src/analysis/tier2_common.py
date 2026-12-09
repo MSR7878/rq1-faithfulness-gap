@@ -61,6 +61,8 @@ _DL = {}
 
 
 def dataset_of(unit: str) -> str:
+    if unit.startswith("t10_"):                    # Tier 10 unit t10_p<q>_s<seed> -> its planted-halogen variant
+        return "bxaic_t10_" + unit.split("_")[1]
     if unit.startswith("mutagenicity"):
         return "mutagenicity_graphxai"
     if unit.startswith("mutag_graphxai"):

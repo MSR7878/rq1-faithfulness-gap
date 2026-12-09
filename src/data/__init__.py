@@ -60,6 +60,11 @@ LOADERS.update({f"tox21_{ep}": partial(load_tox21, ep) for ep in TOX21_TASKS})
 # one entry per B-XAIC task: bxaic_indole / bxaic_PAINS / bxaic_X / ... -- distinct
 # ckpt / cache / result files per task (bare "bxaic" would collide on --bxaic-task).
 LOADERS.update({f"bxaic_{t}": partial(load_bxaic, task=t) for t in BXAIC_TASKS})
+# RQ1 Tier 10 (runs/rq1_tier10/PLAN.md): B-XAIC indole with a planted halogen in p% of the positives. Separate keys, so
+# bxaic_indole and every earlier unit are untouched.
+from .bxaic_shortcut import FRACTIONS as _T10_FRACTIONS, load_shortcut  # noqa: E402
+
+LOADERS.update({f"bxaic_t10_p{q}": partial(load_shortcut, q) for q in _T10_FRACTIONS})
 
 __all__ = [
     "DatasetMeta",
