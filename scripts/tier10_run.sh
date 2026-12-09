@@ -10,6 +10,8 @@ GPU_W=${GPU_W:-8}; CPU_W=${CPU_W:-10}; TRAIN_W=${TRAIN_W:-3}
 WHAT=${1:-all}
 mkdir -p $D/logs $D/S1
 TRAIN_ARGS="--depth 3 --epochs 25 --batch-size 512 --hidden 256"
+# 18 workers x torch's default thread count oversubscribes the 28 CPUs (load 300, GPU idle); cap every worker.
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-2} MKL_NUM_THREADS=${OMP_NUM_THREADS:-2} OPENBLAS_NUM_THREADS=${OMP_NUM_THREADS:-2}
 
 note() { echo "[$(date '+%F %T')] $*" | tee -a $D/logs/stages.log; }
 
