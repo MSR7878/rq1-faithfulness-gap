@@ -50,6 +50,11 @@ stage_expl() {
   CVD="" $P -m src.analysis.tier10 jobs >> $D/logs/stages.log 2>&1
   ( CVD="" xargs -P $CPU_W -L 1 bash -c 'run_t10 $@' _ < $D/jobs_cpu.txt > $D/jobs_status_cpu.txt ) &
   cpu_pid=$!
+  # GNNShap's CUDA extension needs Tier 5's build environment (runs/rq1_tier5/patches.md); nothing is installed.
+  # One GNNShap unit runs alone first so the extension compiles once, then the queue starts.
+  export PATH=/opt/anaconda/pkgs/ninja-1.10.2-hff7bd54_1/bin:$PATH CC=gcc-9 CXX=g++-9 TORCH_CUDA_ARCH_LIST=7.0
+  note "GNNShap: compiling the CUDA extension on one unit"
+  CVD=1 run_t10 expl --unit t10_p0_s0 --method gnnshap > $D/jobs_status_gpu_warmup.txt
   CVD=1 xargs -P $GPU_W -L 1 bash -c 'run_t10 $@' _ < $D/jobs_gpu.txt > $D/jobs_status_gpu.txt
   wait $cpu_pid
   note "explainers done; failed $(cat $D/jobs_status_gpu.txt $D/jobs_status_cpu.txt | grep -c FAILED)"
