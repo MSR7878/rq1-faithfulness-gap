@@ -12,8 +12,9 @@ the mask convention (merged mask vs its connected components) and the null, each
 space. Units: t10_p0_s{0..4} (Tier 10's p0 checkpoints, its B-set) and bxaic_indole_s{0..4} (the Tier 2/3
 checkpoints, their test molecules with ground truth).
 
-    python -m src.analysis.tier10_r1_reconcile unit --unit U
-    python -m src.analysis.tier10_r1_reconcile report           -> runs/rq1_tier10/R1_reconcile.{txt,json}
+    python -m src.analysis.tier10_r1_reconcile unit --unit U       the mask and both nulls, both spaces
+    python -m src.analysis.tier10_r1_reconcile frag --unit U       what hard removal leaves behind (no model)
+    python -m src.analysis.tier10_r1_reconcile report              -> runs/rq1_tier10/R1_reconcile.{txt,json}
 """
 from __future__ import annotations
 
@@ -90,6 +91,61 @@ def unit_run(unit: str, device):
     print(f"{unit}: {len(mols)} molecules; merged mask minus random-node, margin {np.nanmean(g):+.3f}", flush=True)
 
 
+# ------------------------------------------------------------------- fragmentation (model-free)
+def n_components(adj, alive) -> int:
+    seen, k = set(), 0
+    for v in alive:
+        if v in seen:
+            continue
+        k += 1; seen.add(v); stack = [v]
+        while stack:
+            a = stack.pop()
+            for b in adj[a]:
+                if b in alive and b not in seen:
+                    seen.add(b); stack.append(b)
+    return k
+
+
+def frag(unit: str):
+    """What hard removal leaves behind: connected components of the remaining graph, for the mask and each null."""
+    dl, mols = _frag_data(unit)
+    rng_n, rng_c = rf.unit_rng(f"{unit}:frag", 0), rf.unit_rng(f"{unit}:frag", 1)
+    R = {k: [] for k in ("mol_idx", "n_nodes", "gt_size", "gt_comp", "node_comp", "conn_comp")}
+    for mi in mols:
+        d = dl[mi]; G = rf.to_cpu_data(d); n = G.num_nodes; adj = build_adj(G.edge_index.cpu(), n)
+        S = sorted({int(v) for Q in rf.gt_masks(unit, d, mi, None) for v in Q})
+        if not S or len(S) >= n:
+            continue
+        left = lambda X: n_components(adj, set(range(n)) - set(X))
+        R["mol_idx"].append(mi); R["n_nodes"].append(n); R["gt_size"].append(len(S))
+        R["gt_comp"].append(left(S))
+        R["node_comp"].append(float(np.mean([left(rng_n.choice(n, size=len(S), replace=False)) for _ in range(DRAWS)])))
+        R["conn_comp"].append(float(np.mean([left(random_connected_subset(adj, n, len(S), rng_c)) for _ in range(DRAWS)])))
+    C.save_npz(f"{OUT}/frag_{unit}.npz", unit=unit, **{k: np.array(v) for k, v in R.items()})
+    print(f"{unit}: components left after removing the mask {np.mean(R['gt_comp']):.2f}, "
+          f"a random-node set {np.mean(R['node_comp']):.2f}, a random-connected set {np.mean(R['conn_comp']):.2f}", flush=True)
+
+
+def _frag_data(unit: str):
+    """(dataset, molecules) without loading a model."""
+    if unit.startswith("t10_"):
+        dl, _ = C.load_data(C.dataset_of(unit))
+        return dl, [int(m) for m in mols_of(unit, "B")]
+    spec = rf.all_units()[unit]
+    ck = torch.load(spec["ckpt"], weights_only=False, map_location="cpu")
+    dl, _ = rf.LOADERS[ck["dataset"]]()
+    blob = torch.load(spec["cache"], weights_only=False)
+    return dl, [int(m) for m in blob["key"]["test_idx"] if bool(dl[int(m)].node_gt_mask.any())]
+
+
+def frag_table(units):
+    out = {}
+    for key in ("gt_comp", "node_comp", "conn_comp"):
+        per = [float(np.mean(np.load(f"{OUT}/frag_{u}.npz", allow_pickle=False)[key])) for u in units]
+        out[key] = {"mean": float(np.mean(per)), "per_seed": per}
+    return out
+
+
 # ------------------------------------------------------------------------------------------------- report
 def cell(units, conv, ref, space, cap=None):
     """Mean over units of the per-unit mean of (mask - null), and the per-unit values."""
@@ -146,8 +202,8 @@ def report():
              ("  change the null to random-connected", cell(T10_UNITS, "merged", "conn", "mrg")[0]),
              ("  change the space to probability", cell(T10_UNITS, "merged", "node", "prob")[0]),
              ("  change the mask to per-component", cell(T10_UNITS, "comp", "node", "mrg")[0]),
-             ("  change the model+molecules to Tier 3's", cell(T3_UNITS, "merged", "node", "mrg")[0]),
-             ("  change the molecules only (Tier 3 ckpt, <=40 atoms)", cell(T3_UNITS, "merged", "node", "mrg", MAX_ATOMS)[0]),
+             ("  change the model to Tier 3's (its own molecules)", cell(T3_UNITS, "merged", "node", "mrg")[0]),
+             ("  then the molecules too (Tier 3 ckpt, <=40 atoms)", cell(T3_UNITS, "merged", "node", "mrg", MAX_ATOMS)[0]),
              ("Tier 3 as published (its molecules, random-connected, probability)", cell(T3_UNITS, "comp", "conn", "prob")[0])]
     for name, v in steps:
         P(f"{name:<62}{v:>+9.3f}  {sign(v)}")
@@ -163,6 +219,13 @@ def report():
                 res[f"level|{name}|{ref}|{space}"] = {"mean": v, "per_seed": per}
                 line += f"{v:>+11.3f}"
         P(line)
+    P()
+    P("3b. What hard removal leaves behind: mean number of connected components of the remaining graph")
+    P("    (model-free, same molecules, fresh draws).")
+    P(f"{'family':<30}{'mask':>10}{'random-node':>14}{'random-conn.':>14}")
+    for name, units in (("Tier 10 p0 B-set", T10_UNITS), ("Tier 3 GT test molecules", T3_UNITS)):
+        t = frag_table(units); res[f"frag|{name}"] = t
+        P(f"{name:<30}{t['gt_comp']['mean']:>10.2f}{t['node_comp']['mean']:>14.2f}{t['conn_comp']['mean']:>14.2f}")
     P()
     P("4. Check against Tier 3's stored numbers (runs/rq1_revision/pass/G, the source of the T1 repeat table).")
     st = {}
@@ -184,9 +247,11 @@ def report():
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("cmd", choices=["unit", "report"]); a.add_argument("--unit")
+    a = argparse.ArgumentParser(); a.add_argument("cmd", choices=["unit", "frag", "report"]); a.add_argument("--unit")
     a = a.parse_args()
     if a.cmd == "unit":
         unit_run(a.unit, torch.device("cuda" if torch.cuda.is_available() else "cpu"))
+    elif a.cmd == "frag":
+        frag(a.unit)
     else:
         report()
