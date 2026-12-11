@@ -55,8 +55,11 @@ under R2 nevertheless stays large and positive at every p — the model uses bot
 
 Indole R1 is negative in every variant mean and in 22 of the 25 units: hard removal of the motif moves the margin
 *less* than removing the same number of random atoms, while R2 on the same molecules is strongly positive. The two
-removal rules disagree in sign already at p = 0, the unplanted control, so this is a property of these models and not
-something the planting caused.
+removal rules disagree in sign already at p = 0, the unplanted control, so the planting did not cause it. Reanalysis
+after the fact ([R1_reconcile.md](R1_reconcile.md)) locates it in the measurement rather than in these models: the
+Tier 2/3 indole models behave the same way, and the sign comes from scoring a connected mask against a *scattered*
+null under hard removal — against a size-matched **connected** null the indole mask is above its null in both
+families and both spaces.
 
 Per-unit numbers (variant × seed, the figures behind S2.txt's significance signs): [S2_per_unit.txt](S2_per_unit.txt).
 

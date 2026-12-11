@@ -16,14 +16,20 @@ Tier 10 as published (B-set, random-node, margin)                -1.053  negativ
   change the null to random-connected                            +5.554  positive
   change the space to probability                                +0.036  positive
   change the mask to per-component                               -1.642  negative
-  change the model+molecules to Tier 3's                         -0.964  negative
-  change the molecules only (Tier 3 ckpt, <=40 atoms)            -1.220  negative
+  change the model to Tier 3's (its own molecules)               -0.964  negative
+  then the molecules too (Tier 3 ckpt, <=40 atoms)               -1.220  negative
 Tier 3 as published (its molecules, random-connected, probability)   +0.370  positive
 
 3. Why: the absolute levels. Mean Fid+ of the mask and of each null (not a difference).
 family                          mask prob  node prob  conn prob   mask mrg   node mrg   conn mrg
 Tier 10 p0 B-set                   +0.987     +0.951     +0.647    +18.089    +19.142    +12.535
 Tier 3 GT test molecules           +0.992     +0.939     +0.600    +18.738    +19.702    +11.891
+
+3b. What hard removal leaves behind: mean number of connected components of the remaining graph
+    (model-free, same molecules, fresh draws).
+family                              mask   random-node  random-conn.
+Tier 10 p0 B-set                    2.21          5.31          2.56
+Tier 3 GT test molecules            2.19          5.53          2.62
 
 4. Check against Tier 3's stored numbers (runs/rq1_revision/pass/G, the source of the T1 repeat table).
   stored gt - conn, prob +0.369   recomputed here +0.370   difference +0.0011
