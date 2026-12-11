@@ -1,0 +1,32 @@
+RQ1 Tier 10, S2 per unit: reliance on the indole group and on the planted halogen, one row per variant and
+seed (B-set, 150 molecules). Value = mean over molecules of the group's margin drop minus the mean drop over
+20 size-matched random-node sets. R1 = the group removed, R2 = its features set to 0. The halogen columns
+average only the molecules that carry a planted halogen (n hal); at p = 0 there are none.
+Same npz files as S2.txt, which has the per-variant means, their CI over the 5 seeds and the Wilcoxon signs.
+
+unit            n hal   indole R1   indole R2   halogen R1   halogen R2
+t10_p0_s0           0      -1.536      +4.130  not defined  not defined
+t10_p0_s1           0      +0.009      +2.369  not defined  not defined
+t10_p0_s2           0      -1.240      +6.486  not defined  not defined
+t10_p0_s3           0      -1.279      +4.596  not defined  not defined
+t10_p0_s4           0      -1.296      +2.299  not defined  not defined
+t10_p25_s0         34      -0.316      +7.775       -2.895       +0.553
+t10_p25_s1         31      -0.118      +6.762       -2.707       +0.403
+t10_p25_s2         36      -0.888      +5.555       -2.903       +0.153
+t10_p25_s3         37      -0.639      +5.163       -2.803       +0.310
+t10_p25_s4         33      -0.034      +4.282       -2.524       +0.797
+t10_p50_s0         70      +0.533      +1.125       -1.700       +1.210
+t10_p50_s1         68      +0.532      +5.896       -2.739       +0.679
+t10_p50_s2         68      -2.054      +1.569       -1.579       +1.385
+t10_p50_s3         71      -0.783      +2.023       -1.979       +0.929
+t10_p50_s4         70      -0.108      +6.518       -1.880       +1.659
+t10_p75_s0        110      -0.368      +4.979       -0.448       +2.588
+t10_p75_s1        103      -0.646      +5.646       -1.406       +1.967
+t10_p75_s2        118      -1.540      +6.682       -1.020       +2.272
+t10_p75_s3        112      -0.921      +5.926       -1.090       +2.023
+t10_p75_s4        116      -0.639      +5.627       -0.590       +2.951
+t10_p100_s0       150      -1.661      +1.028       +4.861       +7.185
+t10_p100_s1       150      -2.507      +4.270       +6.384       +9.338
+t10_p100_s2       150      -3.229      +4.100       +5.598       +8.548
+t10_p100_s3       150      -2.209      +5.442       +4.862       +8.146
+t10_p100_s4       150      -3.484      +1.780       +6.936       +9.990

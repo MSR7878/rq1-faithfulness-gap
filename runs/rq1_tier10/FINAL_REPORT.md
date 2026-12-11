@@ -53,9 +53,12 @@ Halogen reliance rises monotonically with p under both rules, and at p = 1 it **
 worked: the models do lean on the planted atom, more than on the motif that defines the label. Indole reliance
 under R2 nevertheless stays large and positive at every p — the model uses both, as the flat accuracy implies.
 
-Indole R1 is negative at every variant: hard removal of the motif moves the margin *less* than removing the same
-number of random atoms, while R2 on the same molecules is strongly positive. The two removal rules disagree in sign
-already at p = 0, the unplanted control, so this is a property of these models and not something the planting caused.
+Indole R1 is negative in every variant mean and in 22 of the 25 units: hard removal of the motif moves the margin
+*less* than removing the same number of random atoms, while R2 on the same molecules is strongly positive. The two
+removal rules disagree in sign already at p = 0, the unplanted control, so this is a property of these models and not
+something the planting caused.
+
+Per-unit numbers (variant × seed, the figures behind S2.txt's significance signs): [S2_per_unit.txt](S2_per_unit.txt).
 
 ## S3 — the agreement diagnostic (A-set, 20 molecules per unit)
 
@@ -85,11 +88,14 @@ hence ρ = +0.039 with a CI spanning zero.
 | Fid+ − Fid−, p100 | 0.541 | 0.521 | 0.572 | 0.723 | 0.328 | 0.034 | 0.119 |
 
 GEA against the indole mask drops for every method (EiG 0.539 → 0.433), and Fid drops for most of the same
-methods. Because the diagnostic is a **rank** correlation across methods, and the shortcut degrades both
-quantities in roughly the same order, the correlation is preserved. The agreement is carried by the gross gap
-between the weak methods (GNNExplainer, IxG) and the rest, which no amount of planted shortcut disturbs.
-Under R3 the agreement does collapse with p (0.321 → −0.679), but R3 was registered as secondary and R2 is the
-primary rule, so this does not rescue P-1 or P-2.
+methods. The diagnostic is a **rank** correlation across methods, and here the shortcut degrades both quantities in
+roughly the same order, so the correlation survives. GNNExplainer and IxG sit at the bottom of both columns at every
+p, with a wide gap to the rest; the rank correlation may be carried largely by that gap, but this tier did not test
+that and it should be read as an observation, not a demonstrated mechanism.
+
+Under R3 the median falls from +0.321 at p = 0 to −0.679 at p = 1, but R3 is already noisy at baseline (two of the
+five p = 0 seeds are negative, −0.679 and −0.357) and it was registered as secondary. R2 is the primary rule, so R3
+does not rescue P-1 or P-2.
 
 ## S4 — redundancy inside the variants (B-set; AUROC columns on the C-set, 60)
 
@@ -103,18 +109,22 @@ primary rule, so this does not rescue P-1 or P-2.
 P-4 failed because **EiG almost never ties here**: 23 of the 25 units have no all-tied molecule at all, and the
 other two (p75 s3 and s4) have exactly one each out of 150 — which is the 0.004 in the table. Tier 9's tie failure needed two separate ground-truth *groups* of the
 scored motif; a single planted atom outside the mask does not produce it. The AUROC columns fall mildly and
-in step for both methods as p rises (EiG 0.993 → 0.935, GNNShap 0.974 → 0.927), with EiG above GNNShap
-throughout — consistent with attribution shifting onto the halogen, not with a redundancy collapse.
+in step for both methods as p rises (EiG 0.993 → 0.935, GNNShap 0.974 → 0.927), with EiG above GNNShap throughout.
+Where the lost mass goes was not measured — the halogen's own rank in the EiG scores was not scored — so the fall is
+reported as a fall, not as a shift onto the planted atom.
 
 ## What this tier establishes
 
 1. **The agreement diagnostic does not detect a planted shortcut.** Under the primary rule it is flat in p
    (ρ = +0.039) and well above 0 even when the model relies on the planted atom more than on the label-defining
    motif. Both P-1 and P-2 failed, so the pre-registered kill rule applies and the diagnostic leaves the paper.
-2. **The failure is diagnosed, not just observed.** GEA and Fid both degrade under the shortcut; a rank
-   correlation between them cannot see a shift that moves both in the same order.
-3. **The reliance test does detect it** (P-3, 5/5 seeds), which is a positive control for Tier 4's instrument
-   on data where the right answer is known by construction.
+2. **The per-method numbers do respond, and both sides move together.** GEA and Fid both degrade under the
+   shortcut, and the per-method order is largely preserved, which is why the rank correlation between them does not
+   move. Whether the correlation is held up by the GNNExplainer/IxG gap specifically was not tested.
+3. **The reliance test does detect it, under R2.** Halogen reliance under R2 is above its null from p = 25 up and
+   exceeds indole reliance at p = 1 in 5 of 5 seeds (P-3). Under R1 the halogen is *below* its null at p25, p50 and
+   p75 and above it only at p100, so the detection is rule-dependent. That is a positive control for the reliance
+   instrument on data where the right answer is known by construction, with R2 as the rule that sees it.
 
 **Limitations.** (a) The shortcut is redundant rather than replacing, and accuracy never degrades, because the
 B-XAIC label is the indole match itself; a dataset whose label is decoupled from the explained motif would be a
