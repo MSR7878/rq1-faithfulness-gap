@@ -1,0 +1,16 @@
+RQ1 Tier 10, S1: the five planted-halogen variants of B-XAIC indole, and the 25 D-MPNNs (runs/rq1_tier10/PLAN.md)
+One chlorine atom is added to a fraction p of the indole-positive molecules, outside the indole match where that
+sanitises. Labels, molecules, negatives and the indole mask are unchanged.
+
+Base data: 50000 molecules, 18403 indole-positive, 31597 negative.
+  planting succeeded for 18403 positives; outside the match 18381, inside the match 22, no atom worked 0, base record did not sanitise 0
+  natural halogen (F/Cl/Br/I already present): negatives 18668/31597 (0.591), positives 9266/18403 (0.504)
+
+variant     selected  with halogen  share of pos  inside match  test acc (mean)  test AUROC   per-seed test acc
+p0                 0             0         0.000             0           0.9985      1.0000   0.9981 0.9987 0.9987 0.9987 0.9984
+p25             4601          4601         0.250             1           0.9985      1.0000   0.9987 0.9985 0.9983 0.9989 0.9983
+p50             9202          9202         0.500             6           0.9986      1.0000   0.9987 0.9991 0.9983 0.9983 0.9985
+p75            13802         13802         0.750            17           0.9987      1.0000   0.9989 0.9987 0.9987 0.9989 0.9985
+p100           18403         18403         1.000            22           0.9987      1.0000   0.9988 0.9987 0.9987 0.9988 0.9985
+
+The planted share of positives is p times the share whose planting succeeded; the realised share is the column above.

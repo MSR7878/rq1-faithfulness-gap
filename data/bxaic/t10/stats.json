@@ -1,0 +1,44 @@
+{
+ "n_molecules": 50000,
+ "n_positive": 18403,
+ "planted_ok": 18403,
+ "planted_outside": 18381,
+ "planted_inside": 22,
+ "planting_failed": 0,
+ "base_not_sanitised": 0,
+ "natural_halogen_negatives": 18668,
+ "n_negative": 31597,
+ "natural_halogen_positives": 9266,
+ "variants": {
+  "p0": {
+   "selected": 0,
+   "with_halogen": 0,
+   "share_of_positives": 0.0,
+   "inside_match": 0
+  },
+  "p25": {
+   "selected": 4601,
+   "with_halogen": 4601,
+   "share_of_positives": 0.2500135847416182,
+   "inside_match": 1
+  },
+  "p50": {
+   "selected": 9202,
+   "with_halogen": 9202,
+   "share_of_positives": 0.5000271694832364,
+   "inside_match": 6
+  },
+  "p75": {
+   "selected": 13802,
+   "with_halogen": 13802,
+   "share_of_positives": 0.7499864152583818,
+   "inside_match": 17
+  },
+  "p100": {
+   "selected": 18403,
+   "with_halogen": 18403,
+   "share_of_positives": 1.0,
+   "inside_match": 22
+  }
+ }
+}

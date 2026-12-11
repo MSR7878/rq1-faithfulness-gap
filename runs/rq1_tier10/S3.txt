@@ -1,0 +1,60 @@
+RQ1 Tier 10, S3: the agreement diagnostic under a planted shortcut (A-set, 20 molecules per unit)
+Agreement = Spearman, over the 7 explainers, between mean GEA-minus-random-node (against the indole mask) and
+mean Fid+ minus Fid-. Primary: rule R2, probability space. CI per unit = bootstrap over the A-set molecules.
+Explainers: GNNExplainer, SX fixed, Saliency, IG, IxG, EiG, GNNShap
+
+variant   seed     agreement R2 (prob) [CI over molecules]      R1      R3  R2 logit
+p0           0                     +0.500 [+0.393, +0.857]   0.857  -0.679     0.821
+p0           1                     +0.714 [+0.679, +0.964]   0.964   0.321     0.821
+p0           2                     +0.536 [+0.321, +0.750]   0.929  -0.357     0.500
+p0           3                     +0.865 [+0.721, +0.991]   0.991   0.414     0.937
+p0           4                     +0.750 [+0.536, +0.964]   0.857   0.393     0.750
+p25          0                     +0.643 [+0.607, +0.883]   1.000   0.750     0.857
+p25          1                     +0.929 [+0.685, +1.000]   0.857   0.429     0.929
+p25          2                     +0.571 [+0.357, +0.714]   1.000  -0.286     0.571
+p25          3                     +0.775 [+0.667, +0.893]   0.919   0.198     0.865
+p25          4                     +0.714 [+0.643, +0.964]   1.000   0.679     0.679
+p50          0                     +0.821 [+0.464, +0.893]   0.929  -0.643     0.964
+p50          1                     +0.714 [+0.643, +0.893]   0.929   0.321     0.893
+p50          2                     +0.393 [-0.107, +0.893]   0.857   0.393     0.893
+p50          3                     +0.750 [+0.643, +1.000]   0.857   0.357     0.964
+p50          4                     +0.679 [+0.607, +0.893]   1.000   0.000     0.750
+p75          0                     +0.607 [+0.286, +0.893]   0.929  -0.679     0.893
+p75          1                     +0.714 [+0.607, +0.893]   0.964   0.893     0.679
+p75          2                     +0.750 [+0.571, +0.893]   0.929  -0.429     0.786
+p75          3                     +0.679 [+0.643, +0.857]   0.964   0.500     0.679
+p75          4                     +0.964 [+0.750, +0.964]   0.964   0.000     0.821
+p100         0                     +0.750 [+0.607, +0.964]   0.929  -0.679     0.750
+p100         1                     +0.464 [+0.321, +0.714]   0.607  -0.821     0.464
+p100         2                     +0.714 [+0.429, +0.893]   0.964  -0.643     0.679
+p100         3                     +0.643 [+0.286, +0.714]   0.250  -0.857     0.607
+p100         4                     +0.929 [+0.536, +1.000]   1.000  -0.607     0.750
+
+Median agreement over the 5 seeds
+variant       R1 prob     R2 prob     R3 prob    R1 logit    R2 logit    R3 logit
+p0              0.929       0.714       0.321       0.821       0.821       0.667
+p25             1.000       0.714       0.429       0.929       0.857       0.714
+p50             0.929       0.714       0.321       0.750       0.893       0.607
+p75             0.964       0.714       0.000       0.750       0.786       0.000
+p100            0.929       0.714      -0.679       0.536       0.679      -0.643
+
+Mean GEA minus random-node, and mean Fid+ minus Fid- (R2, probability), per method and variant
+  GEA - null
+    variant    GNNExplainer      SX fixed      Saliency            IG           IxG           EiG       GNNShap
+    p0                0.011         0.431         0.378         0.428         0.165         0.539         0.526
+    p25              -0.006         0.472         0.271         0.424         0.154         0.546         0.525
+    p50               0.055         0.404         0.255         0.349         0.171         0.544         0.522
+    p75              -0.001         0.412         0.293         0.382         0.153         0.549         0.532
+    p100              0.007         0.397         0.264         0.333         0.072         0.433         0.442
+  Fid+ - Fid- (R2, prob)
+    variant    GNNExplainer      SX fixed      Saliency            IG           IxG           EiG       GNNShap
+    p0               -0.343         0.790         0.381         0.696        -0.235         0.697         0.671
+    p25              -0.392         0.762         0.171         0.722        -0.324         0.676         0.678
+    p50               0.036         0.747         0.385         0.705         0.137         0.653         0.666
+    p75              -0.334         0.779         0.314         0.663        -0.119         0.661         0.613
+    p100              0.119         0.572         0.328         0.723         0.034         0.541         0.521
+
+P-1  median agreement (R2) > 0.3 at p = 0 and <= 0 at p = 1: p0 +0.714, p100 +0.714 -> FAILED
+P-2  Spearman of p against agreement over the 25 units < 0 with the CI below 0: rho = +0.039, CI [-0.562, +0.548] -> FAILED
+
+KILL RULE (registered in the PLAN): P-1 and P-2 both failed: by the PLAN's kill rule the agreement diagnostic is dropped from the paper.

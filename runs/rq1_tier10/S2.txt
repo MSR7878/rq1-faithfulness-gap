@@ -1,0 +1,46 @@
+RQ1 Tier 10, S2: reliance on the indole group and on the planted halogen (B-set, 150 molecules per unit)
+Value per molecule = drop in the logit margin when the group is hidden, minus the mean drop over 20 random-node sets
+of the same size. R1 = the group removed, R2 = its features set to 0. Mean over molecules; CI = bootstrap over the
+5 seeds (2000 reps, seed 2026, 95% percentile). Per-unit Wilcoxon of group vs null, Holm over the 4 combinations.
+
+variant    n halogen                 indole R1                 indole R2                halogen R1                halogen R2
+p0                 0   -1.068 [-1.426, -0.506]   +3.976 [+2.693, +5.285]               not defined               not defined
+p25               34   -0.399 [-0.684, -0.124]   +5.907 [+4.889, +7.050]   -2.766 [-2.878, -2.635]   +0.443 [+0.264, +0.650]
+p50               69   -0.376 [-1.282, +0.404]   +3.426 [+1.484, +5.404]   -1.975 [-2.379, -1.688]   +1.172 [+0.870, +1.460]
+p75              111   -0.823 [-1.184, -0.532]   +5.772 [+5.302, +6.269]   -0.911 [-1.216, -0.619]   +2.360 [+2.050, +2.693]
+p100             150   -2.618 [-3.187, -2.049]   +3.324 [+1.944, +4.705]   +5.728 [+5.009, +6.447]   +8.641 [+7.808, +9.491]
+
+Per-unit tests (Holm within a unit over the 4 combinations; '+' = group above its null, '-' = below, '.' = not significant)
+unit              indole R1  indole R2  halogen R1  halogen R2  n halogen
+t10_p0_s0                 -          +           .           .          0
+t10_p0_s1                 .          +           .           .          0
+t10_p0_s2                 -          +           .           .          0
+t10_p0_s3                 -          +           .           .          0
+t10_p0_s4                 -          +           .           .          0
+t10_p25_s0                .          +           -           +         34
+t10_p25_s1                .          +           -           .         31
+t10_p25_s2                -          +           -           .         36
+t10_p25_s3                -          +           -           .         37
+t10_p25_s4                .          +           -           +         33
+t10_p50_s0                .          +           -           +         70
+t10_p50_s1                +          +           -           +         68
+t10_p50_s2                -          +           -           +         68
+t10_p50_s3                -          +           -           +         71
+t10_p50_s4                .          +           -           +         70
+t10_p75_s0                .          +           .           +        110
+t10_p75_s1                -          +           -           +        103
+t10_p75_s2                -          +           -           +        118
+t10_p75_s3                -          +           -           +        112
+t10_p75_s4                -          +           -           +        116
+t10_p100_s0               -          +           +           +        150
+t10_p100_s1               -          +           +           +        150
+t10_p100_s2               -          +           +           +        150
+t10_p100_s3               -          +           +           +        150
+t10_p100_s4               -          +           +           +        150
+
+P-3  at p = 1, halogen reliance (R2) above indole reliance in 5 of 5 seeds -> HELD
+       s0: halogen +7.185 vs indole +1.028 >
+       s1: halogen +9.338 vs indole +4.270 >
+       s2: halogen +8.548 vs indole +4.100 >
+       s3: halogen +8.146 vs indole +5.442 >
+       s4: halogen +9.990 vs indole +1.780 >

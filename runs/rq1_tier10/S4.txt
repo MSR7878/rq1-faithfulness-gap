@@ -1,0 +1,17 @@
+RQ1 Tier 10, S4: redundancy inside the variants (B-set, 150 molecules per unit)
+All-tied share = molecules whose EiG atom scores are all equal (|max - min| <= 1e-12). AUROC = per-molecule node
+AUROC against the indole mask. Split by whether the molecule carries a PLANTED halogen.
+The tie share uses the whole B-set; the two AUROC columns use the C-set (the first 60 B-set molecules), where
+GNNShap was run (PLAN addendum: 12.45 s per molecule).
+
+variant    n halogen  n none  EiG tied: halogen    none  EiG AUROC: halogen    none  GNNShap AUROC: hal    none  nat.hal (hal/none)
+p0                 0     150                nan   0.000                 nan   0.993                 nan   0.974           nan/0.544
+p25               34     115              0.000   0.000               0.991   0.993               0.961   0.972         0.585/0.532
+p50               69      80              0.000   0.000               0.984   0.992               0.959   0.970         0.553/0.536
+p75              111      38              0.004   0.000               0.970   0.989               0.956   0.968         0.558/0.503
+p100             150       0              0.000     nan               0.935     nan               0.927     nan        0.544/   nan
+
+At p = 0 no molecule carries a planted halogen and at p = 1 (almost) none is indole-only, so the split is empty there.
+
+P-4  at p = 0.5 the EiG all-tied share is higher on indole+halogen than on indole-only molecules: 0.000 vs 0.000, difference +0.000 [+0.000, +0.000] -> FAILED
+       higher in 0 of 5 seeds: s0 0.000/0.000, s1 0.000/0.000, s2 0.000/0.000, s3 0.000/0.000, s4 0.000/0.000

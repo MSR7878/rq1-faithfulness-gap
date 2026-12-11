@@ -1,0 +1,26 @@
+[2026-12-09 11:34:04] build: planted variants
+[2026-12-09 11:34:56] build done
+[2026-12-09 11:37:13] build: planted variants
+[2026-12-09 11:37:13] build: data/bxaic/t10/planted.pt exists -- skip
+[2026-12-09 11:37:13] train: 25 units, 3 workers, GPU 1
+[2026-12-09 11:57:45] train done; failed 0
+[2026-12-09 11:57:45] sets + fills
+200 GPU jobs, 25 CPU jobs, 25 Fid jobs, 50 scoring jobs
+[2026-12-09 12:03:01] sets done; failed 0
+[2026-12-09 12:03:01] explainers: GPU queue (6 workers) + GNNExplainer on CPU (10 workers)
+200 GPU jobs, 25 CPU jobs, 25 Fid jobs, 50 scoring jobs
+[2026-12-09 12:08:23] explainers: GPU queue (6 workers) + GNNExplainer on CPU (10 workers)
+200 GPU jobs, 25 CPU jobs, 25 Fid jobs, 50 scoring jobs
+[2026-12-09 12:08:30] GNNShap: compiling the CUDA extension on one unit
+[2026-12-09 12:32:10] explainers: GPU queue (8 workers) + GNNExplainer on CPU (10 workers)
+200 GPU jobs, 25 CPU jobs, 25 Fid jobs, 50 scoring jobs
+[2026-12-09 12:32:16] GNNShap: compiling the CUDA extension on one unit
+[2026-12-09 12:53:46] explainers done; failed 0
+[2026-12-09 12:54:21] explainers: GPU queue (8 workers) + GNNExplainer on CPU (10 workers)
+200 GPU jobs, 25 CPU jobs, 25 Fid jobs, 50 scoring jobs
+[2026-12-09 12:54:27] GNNShap: compiling the CUDA extension on one unit
+[2026-12-09 15:53:24] explainers done; failed 0
+[2026-12-09 15:53:24] Fid (GPU 1, 4 workers)
+[2026-12-09 15:57:22] fid done; failed 0
+[2026-12-09 15:57:22] GEA + S4 (CPU, 10 workers)
+[2026-12-09 16:00:23] score done; failed 0
