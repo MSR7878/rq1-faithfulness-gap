@@ -1,0 +1,34 @@
+Tier 3 vs Tier 10: indole reliance under R1 (hard removal). Reanalysis of stored checkpoints and data; no
+training, no new explanations. One implementation scores both families (src/analysis/tier10_r1_reconcile.py).
+Value = the ground-truth mask's Fid+ minus a size-matched null's, averaged over molecules, then over the
+5 seeds. prob = drop in the predicted class probability; mrg = drop in the logit margin. 20 null draws.
+
+1. The factorial. Rows = where the numbers come from; columns = null x space.
+family / molecules                            node prob  conn prob   node mrg   conn mrg
+Tier 10 p0 ckpt, B-set (150, <=40 atoms)         +0.036     +0.340     -1.053     +5.554
+Tier 10 p0 ckpt, B-set, per-component mask       +0.000     +0.328     -1.642     +5.457
+Tier 3 ckpt, all GT test molecules               +0.054     +0.392     -0.964     +6.848
+Tier 3 ckpt, all GT test molecules, per-comp.     +0.023     +0.370     -1.481     +6.504
+Tier 3 ckpt, GT test molecules <=40 atoms        +0.035     +0.350     -1.220     +5.859
+
+2. Which difference flips the sign. Each step changes one thing and keeps the rest.
+Tier 10 as published (B-set, random-node, margin)                -1.053  negative
+  change the null to random-connected                            +5.554  positive
+  change the space to probability                                +0.036  positive
+  change the mask to per-component                               -1.642  negative
+  change the model+molecules to Tier 3's                         -0.964  negative
+  change the molecules only (Tier 3 ckpt, <=40 atoms)            -1.220  negative
+Tier 3 as published (its molecules, random-connected, probability)   +0.370  positive
+
+3. Why: the absolute levels. Mean Fid+ of the mask and of each null (not a difference).
+family                          mask prob  node prob  conn prob   mask mrg   node mrg   conn mrg
+Tier 10 p0 B-set                   +0.987     +0.951     +0.647    +18.089    +19.142    +12.535
+Tier 3 GT test molecules           +0.992     +0.939     +0.600    +18.738    +19.702    +11.891
+
+4. Check against Tier 3's stored numbers (runs/rq1_revision/pass/G, the source of the T1 repeat table).
+  stored gt - conn, prob +0.369   recomputed here +0.370   difference +0.0011
+  stored gt - conn, mrg  +6.486   recomputed here +6.504   difference +0.0179
+  stored gt - node, prob +0.023   recomputed here +0.023   difference -0.0001
+  stored gt - node, mrg  -1.486   recomputed here -1.481   difference +0.0048
+  (Tier 3's published +0.369 is the random-connected, probability cell; the nulls are redrawn here, so the
+   two agree only up to the draw noise.)
